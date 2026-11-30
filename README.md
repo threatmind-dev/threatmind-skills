@@ -17,3 +17,7 @@ As skills e prompts que usamos nos vídeos do canal ThreatMind, em português de
 4. Cola o texto de `prompts/PROMPT_MESTRA_EDITOR_VIDEO.txt`.
 
 Precisas de Node.js 22.19 ou mais e do FFmpeg. A prompt verifica e instala os dois.
+
+## Licença
+
+MIT: podes usar, mudar e partilhar, mantendo o aviso de licença. O HyperFrames é da HeyGen (Apache-2.0) e instala-se à parte.
