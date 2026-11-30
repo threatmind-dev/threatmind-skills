@@ -1,0 +1,19 @@
+# ThreatMind: skills e prompts
+
+As skills e prompts que usamos nos vídeos do canal ThreatMind, em português de Portugal.
+
+## O que há aqui
+
+| Pasta | O que é |
+|---|---|
+| `skills/estudio-video/` | Editor de vídeo grátis no teu computador, com HyperFrames: marca, cortes, legendas palavra a palavra, shorts 9:16, voz grátis da Google e verificação antes de entregar. Testado com o HyperFrames 0.10.1. |
+| `prompts/PROMPT_MESTRA_EDITOR_VIDEO.txt` | A prompt que instala e prepara tudo no Antigravity (ou no Claude Code). |
+
+## Como usar a estudio-video
+
+1. Descarrega este repositório: botão verde **Code** → **Download ZIP**.
+2. Cria uma pasta vazia e põe lá dentro a pasta `skills/estudio-video`.
+3. Abre essa pasta no Antigravity.
+4. Cola o texto de `prompts/PROMPT_MESTRA_EDITOR_VIDEO.txt`.
+
+Precisas de Node.js 22.19 ou mais e do FFmpeg. A prompt verifica e instala os dois.

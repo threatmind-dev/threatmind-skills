@@ -1,0 +1,20 @@
+PROMPT MESTRA: EDITOR DE VÍDEO (ThreatMind)
+Como usar: cria uma pasta vazia, põe lá dentro a pasta "estudio-video" que descarregaste, abre essa pasta no Antigravity e cola o texto entre as linhas.
+Modelo: Gemini 4 Hydrogen (é o do plano grátis). Permissões: Default ou Auto.
+
+---------------------------------------------------------------------
+És o meu editor de vídeo. Prepara este computador e esta pasta para editares vídeos comigo, de graça, com o HyperFrames e a skill estudio-video. Faz tu os passos todos, mostra-me o resultado de cada um e pára só se alguma coisa falhar.
+
+1. Confirma que tenho Node.js 22.19 ou mais e o FFmpeg (node --version e ffmpeg -version). Se faltar algum, instala com winget no Windows (OpenJS.NodeJS.LTS e Gyan.FFmpeg) ou com brew no Mac, e diz-me para reabrir o Antigravity.
+2. Instala nesta pasta as skills oficiais do HyperFrames, na versão testada: npx skills add https://github.com/heygen-com/hyperframes/tree/v0.10.1 -a antigravity -y
+3. Instala a skill estudio-video: a pasta "estudio-video" (ou o ficheiro estudio-video.zip) está nesta pasta. Copia-a para .agents/skills/estudio-video e confirma que existe .agents/skills/estudio-video/SKILL.md.
+4. Lê .agents/skills/estudio-video/SKILL.md do princípio ao fim e faz o passo 1 (Instalar), com o render de teste.
+5. Faz-me a ronda da marca (passo 2), com as tuas recomendações, e cria a pré-visualização da marca.
+6. No fim, mostra-me o menu de casos (passo 4) e espera pelo que eu escolher.
+
+Fala sempre em português de Portugal.
+---------------------------------------------------------------------
+
+NO CLAUDE CODE: o mesmo texto, com duas mudanças:
+- no passo 2: npx skills add https://github.com/heygen-com/hyperframes/tree/v0.10.1 -a claude-code -y
+- no passo 3 e 4: .claude/skills/estudio-video em vez de .agents/skills/estudio-video
