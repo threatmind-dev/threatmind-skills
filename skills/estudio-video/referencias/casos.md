@@ -22,10 +22,11 @@ Em todas: lê `marca/MARCA.md` e `marca/REGRAS.md` primeiro, e acaba com o passo
 2. Divide em cenas pelas frases (`palavras.json`): uma ideia por cena, 3–8 s cada. A voz é o relógio: cada imagem e cada título entra na palavra que o diz.
 3. Para cada cena, escolhe o material que mostra o que a frase diz (clip > imagem animada > gráfico desenhado). Diz que cenas não têm material e propõe o que pôr (captura, gráfico, prompt para o Flow ou para a Gemini).
 4. Movimento: clips tocam; imagens têm sempre movimento (aproximação lenta 1,00 → 1,08, deslize, ou entrada em recorte); gráficos crescem quando a voz os nomeia. Nada parado mais de 4 s.
-5. Legendas palavra a palavra com as cores da marca (`hyperframes/references/captions.md`), grupos de 3–4 palavras, palavra dita a destaque.
-6. Marca: cores e letras nas variáveis; logo como a marca manda; final da marca, se houver.
-7. Música debaixo da voz (≈0,14), a entrar no início e a subir só nas mudanças de tema; nada de música por cima de palavras importantes.
-8. Render, verificar.
+5. **A voz manda nos gráficos:** quando a voz diz um número ("trinta euros", "cinquenta por cento"), entra um contador que sobe até esse valor; quando diz "primeiro", "segundo"…, entram passos numerados. Usa os tempos de `palavras.json`.
+6. Legendas palavra a palavra com as cores da marca (`hyperframes/references/captions.md`), grupos de 3–4 palavras, palavra dita a destaque.
+7. Marca: cores e letras nas variáveis; logo como a marca manda; final da marca, se houver.
+8. Música debaixo da voz (≈0,14), a entrar no início e a subir só nas mudanças de tema; nada de música por cima de palavras importantes.
+9. Render, verificar.
 
 ## C. Vídeo longo → short 9:16 (20–45 s)
 
@@ -42,3 +43,41 @@ Em todas: lê `marca/MARCA.md` e `marca/REGRAS.md` primeiro, e acaba com o passo
 3. `voz-google.mjs --texto voz/texto.txt --saida estudio/assets/voz.wav --voz Kore` (mulher) ou `--voz Charon` (homem); `--estilo` muda o tom ("Calm documentary tone").
 4. Pede à pessoa para ouvir antes de montar: sotaque, nomes próprios, siglas. Se uma palavra sair mal, escreve-a como se diz (ex.: "i-á" em vez de "IA") e gera só esse parágrafo outra vez.
 5. Segue o caso B com `--guiao voz/texto.txt`.
+
+## E. Pessoa a falar → vídeo limpo (venda, tutorial com cara, podcast, palestra)
+
+1. Áudio da gravação: `ffmpeg -i bruto/<gravação>.mp4 -vn -ac 1 -ar 16000 estudio/assets/bruto.wav`. Transcreve **sem** `--guiao` (`transcrever.mjs --audio assets/bruto.wav`, dentro de `estudio/`).
+2. `limpar.mjs --video ../bruto/<gravação>.mp4` → `plano_limpeza.json`, `assets/palavras_limpas.json` e `LIMPEZA.md`. Lê o relatório: pausas, "hãã" e frases recomeçadas (fica sempre a última tentativa). Se uma repetição era de propósito, tira-a do plano. Depois `cortar.mjs --plano plano_limpeza.json` → `assets/limpo.mp4` (com som, cortes em silêncio, sem estalos).
+3. Lê `palavras_limpas.json` e marca os momentos: quando fala do produto, do ecrã, de um número, de passos.
+4. Composição (16:9):
+   - a pessoa em ecrã inteiro a abrir e a fechar;
+   - quando fala do produto, do ecrã ou do gráfico, a pessoa encolhe para o canto (picture-in-picture, `hyperframes/references/overlays.md`, 28 px das bordas, cantos redondos, sombra suave) em 0,5–0,7 s com `power2.inOut`, e o material ocupa o ecrã;
+   - volta a ecrã inteiro quando a frase acaba;
+   - zoom suave (1,00 → 1,08) nos cortes de pausa, para o salto não se notar;
+   - nome e preço do produto, contadores e passos presos às palavras (caso B, passo 5);
+   - legendas palavra a palavra.
+5. Podcast com 2 pessoas: em vez do canto, alterna o plano de quem fala, e os dois lado a lado nas trocas rápidas.
+6. Render, verificar. No relatório, diz quantos segundos tiraste e quantos "hãã" e repetições.
+
+## F. Cena 3D (5–15 s)
+
+1. Lê `hyperframes/references/types/3d.md` e `runtimes.md` (Three.js com `hf-seek`: desenha sempre a partir do tempo, nunca do relógio).
+2. **Three.js local, nunca de um CDN no render:** na pasta do subprojeto, `npm install three@0.170` e copia para `lib/` os ficheiros `node_modules/three/build/three.module.min.js` e `node_modules/three/examples/jsm/environments/RoomEnvironment.js` (com a licença). No `RoomEnvironment.js`, muda o import para `./three.module.min.js`. Carrega a cena com `<script type="module">` no `index.html` do subprojeto e espera pelo `compileAsync` antes de dar a cena por pronta. Na versão 0.170 as luzes usam unidades físicas: as intensidades são maiores do que nos exemplos antigos.
+3. Modelo: primeiro, formas feitas em código (cilindros, caixas, texto 3D). Um modelo descarregado (.glb) ou texturas só de fontes com licença CC0 (ex.: Poly Haven), com o link e a licença em `material/CREDITOS.md`. Pergunta antes de descarregar.
+4. **Vidro que parece vidro:**
+   - `MeshPhysicalMaterial` com `transmission` 1, `thickness`, `ior` 1,5 e `roughness` baixa, mais um mapa de ambiente (`RoomEnvironment` + `PMREMGenerator`).
+   - Líquido dentro de vidro: um objeto transparente esconde outro transparente que esteja por trás dele, por isso faz em duas passagens:
+     - 1.ª passagem: tudo menos o vidro (fundo, pedestal, líquido) para uma render target.
+     - 2.ª passagem: essa imagem num plano atrás de tudo (`renderOrder` −1, sem depth test), e depois o vidro e a tampa por cima.
+     - Usa camadas (layers) diferentes e luzes em todas as camadas.
+   - Líquido âmbar: `thickness` ~0,6, `attenuationDistance` ~0,85 (com valores mais baixos fica vermelho), e uma luz quente suave atrás. Uma luz azul atrás faz o âmbar parecer castanho.
+5. Luz de estúdio (uma chave, um contra, um ambiente suave), câmara com um só movimento lento (órbita ou aproximação), fundo com as cores da marca.
+6. Sem GPU, o render é mais lento: começa com uma demo de 3 s em `--quality draft`.
+7. Render, verificar com `--sem-som` (nada parado: a câmara ou o objeto mexem-se sempre).
+
+## G. Dados → gráfico animado (8–20 s)
+
+1. Dados em `material/dados.csv` (data, valor). Escreve no ecrã de onde vêm ("Fonte: …") e a data. Nunca inventes números: se forem de exemplo, o ecrã diz "dados de exemplo".
+2. Gráfico em SVG: a linha desenha-se da esquerda para a direita (stroke-dashoffset), o eixo entra primeiro, o último valor conta até ao número real, uma etiqueta marca o máximo ou a queda que importa.
+3. Cores da marca: subida e descida com duas cores claras, nunca só vermelho e verde (daltonismo).
+4. Render, verificar (os números no ecrã batem com o CSV).

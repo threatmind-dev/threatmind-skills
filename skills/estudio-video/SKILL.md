@@ -1,6 +1,6 @@
 ---
 name: estudio-video
-description: Estúdio de edição de vídeo em português de Portugal, grátis e no teu computador, com HyperFrames. Instala tudo, cria a tua marca, transforma gravações de ecrã em resumos, junta voz + material num vídeo com legendas palavra a palavra, faz shorts 9:16, copia o estilo de um vídeo de referência e aprende com as tuas notas. Usa sempre que pedirem para editar, montar, cortar, legendar, resumir ou fazer um vídeo ou short, ou disserem "estúdio", "edita", "monta", "legenda", "edit video".
+description: Estúdio de edição de vídeo em português de Portugal, grátis e no teu computador, com HyperFrames. Instala tudo, cria a tua marca, transforma gravações de ecrã em resumos, limpa vídeos de alguém a falar (pausas, "hãã", repetições) e põe a cara no canto quando entra o produto ou o gráfico, junta voz + material num vídeo com legendas palavra a palavra, faz shorts 9:16, cenas 3D, gráficos de dados animados, copia o estilo de um vídeo de referência e aprende com as tuas notas. Usa sempre que pedirem para editar, montar, cortar, legendar, resumir ou fazer um vídeo ou short, ou disserem "estúdio", "edita", "monta", "legenda", "edit video".
 ---
 
 # Estúdio de vídeo
@@ -32,6 +32,8 @@ Faz tu, mostra o resultado de cada linha e pára só se algo falhar:
 
 ## Pastas
 
+Vários vídeos no mesmo projeto: um subprojeto por vídeo, `estudio/<nome>/` (cada um com o seu `index.html`). O `check`, o `snapshot` e o `render` correm dentro dessa pasta.
+
 ```
 bruto/      gravações e vídeos originais (nunca alterados)
 voz/        a tua voz (wav, mp3, m4a) e o texto dela (.txt), se o tiveres
@@ -48,7 +50,7 @@ Diz à pessoa o que pôr em cada pasta. A música sem reclamações de direitos 
 
 Faz a ronda de perguntas de `referencias/marca.md` (com as tuas recomendações a partir do logo e do material que estiver em `marca/` e `material/`). Com as respostas, escreve:
 
-- `marca/MARCA.md`: todas as escolhas em números (cores em hex, fontes e pesos, tamanho e posição das legendas, ritmo de cortes em segundos, volume da música em LUFS, o que é proibido).
+- `marca/MARCA.md` (o cartão final da marca é só para vídeos com mais de 30 s; insertos e gráficos curtos não o levam): todas as escolhas em números (cores em hex, fontes e pesos, tamanho e posição das legendas, ritmo de cortes em segundos, volume da música em LUFS, o que é proibido).
 - `marca/REGRAS.md`: vazio, só com o título e a explicação "notas da pessoa, com data; as mais recentes ganham".
 - Um cartão de pré-visualização de 3 s com as cores, a fonte, o logo e uma legenda de exemplo (`out/marca_teste.mp4`). Mostra-o.
 
@@ -56,9 +58,19 @@ A marca vive em ficheiros que esta skill lê quando trabalha. **Não a transform
 
 ## 3. Copiar o estilo de um vídeo (opcional)
 
-Com 1 a 3 vídeos de referência em `material/referencia/`:
+Com 1 a 3 vídeos de referência em `material/referencia/` (bastam 10–20 s de cada, a parte que interessa):
 
-- **Grátis:** corre `ver.mjs` em cada um, mede a gramática (duração média dos planos, como entram e saem os títulos, transições, cores, tamanho e peso das letras, ritmo das legendas) como manda "From a reference" em `hyperframes/references/look.md`, e escreve-a em `marca/ESTILO_<nome>.md`, separando o que mediste do que estás a supor.
+- **Grátis:** corre `ver.mjs --cada 0.1` em cada um (10 imagens por segundo, para medires tempos a 0,1 s) e segue "From a reference" em `hyperframes/references/look.md`. Escreve `marca/ESTILO_<nome>.md` com estas secções:
+  1. **Resumo:** nome curto, ambiente em 3 palavras, formato, duração, nº de cenas.
+  2. **Look:** cores (hex ~), letra mais parecida, peso, maiúsculas ou não, brilhos e sombras.
+  3. **O que o faz resultar:** 5–8 frases sobre a sensação (molas com ressalto ou movimento lento, muito espaço vazio, uma ideia por ecrã, o que o estilo nunca faz).
+  4. **Fundo:** como se refaz em código (gradientes, partículas, movimento).
+  5. **Tabela de cenas:** início–fim (s, 1 casa decimal), texto, tamanho e posição em % do ecrã, entrada, pausa, saída.
+  6. **Cena a cena:** o que anima (opacidade, desfoque, posição, escala), de quanto para quanto, duração e easing. Olha cada elemento no início, a meio e no fim: os tamanhos que mudam enquanto o elemento "está parado" são o que mais se perde.
+  7. **Vocabulário de movimento:** 5–10 padrões reutilizáveis com parâmetros completos.
+  8. **Som descrito, nunca copiado:** música (ambiente, ~BPM, fim) e efeitos (tipo, quando, duração).
+  9. **Incertezas:** as 5 coisas de que tens menos certeza. Os números estimados levam "~".
+- **Volta de comparação (depois do render):** põe lado a lado frames da referência e do teu vídeo nos mesmos momentos. Compara só o movimento e o layout, porque o texto e o som são diferentes de propósito. **Cores:** se a pessoa pediu "o estilo", fica o look da referência com os destaques da marca; se pediu "com a minha marca", ganham as cores da marca. Dá uma nota de 0 a 10 e faz uma lista de diferenças, e corrige só essas. Pára quando chegar a 8 ou ao fim de 2 voltas: os olhos da pessoa decidem o resto.
 - **Pago (HyperFrames Pro):** as skills `reverse-any-video` e `style-sampling` refazem um vídeo inteiro. Só com o OK da pessoa.
 - Copia a gramática, nunca o conteúdo: sem a cara, a voz, o logo, a música nem o nome do criador.
 
@@ -72,17 +84,22 @@ Se o pedido não disser, mostra este menu e espera pela escolha:
 | B | **Voz + material → vídeo com marca** | voz em `voz/` (+ texto), imagens e clips em `material/` | um vídeo com legendas palavra a palavra, marca, música e nada parado |
 | C | **Vídeo longo → short 9:16** | um vídeo teu feito | um short de 20–45 s, vertical, com o melhor momento |
 | D | **Texto → vídeo com voz grátis da Google** | um texto | a voz Gemini em português de Portugal + caso B |
+| E | **Pessoa a falar → vídeo limpo** (venda de produto, tutorial com cara, podcast, palestra) | a gravação em `bruto/`, imagens do produto ou do ecrã em `material/` | sem pausas, "hãã" nem repetições; a cara passa para o canto quando entra o produto, o ecrã ou o gráfico; números ditos viram contadores; legendas |
+| F | **Cena 3D** | um objeto ou uma ideia (logo, produto, mapa) | 5–15 s em 3D com câmara e luz (Three.js) |
+| G | **Dados → gráfico animado** | um CSV ou números (bolsa, vendas, estatísticas) | um gráfico que se desenha, valores a contar, fonte no ecrã |
 
 Receitas passo a passo em `referencias/casos.md`. Lê a do caso escolhido antes de começar.
 
 ## 5. Construir
 
 1. **Ver o material.** Vídeos compridos: `ver.mjs --video <ficheiro>` (folhas de contacto, esperas paradas, cortes de cena, silêncios). Olha para as folhas antes de decidir. Imagens: olha para elas.
-2. **Plano em 5 a 10 linhas** (o que entra, por que ordem, quanto tempo, que estilo), com o tempo total. Mostra-o e espera pelo OK, a não ser que a pessoa tenha pedido "sem paragens".
-3. **Cortes:** `cortar.mjs` com um `plano_cortes.json` (segmentos, velocidades, caixas a desfocar). Corta sempre em silêncios ou em ecrã parado, nunca a meio de uma palavra ou de um movimento.
-4. **Voz e legendas:** primeiro nivela a voz: `nivelar.mjs --entrada voz/<take> --saida estudio/assets/voz.wav` (−14 LUFS, sem distorcer; uma gravação crua costuma vir a −25/−30). Depois `transcrever.mjs --audio <voz> --guiao <texto.txt>` → `assets/palavras.json` (texto do guião, tempos da voz) e `assets/legendas.srt`. Sem texto, corre sem `--guiao` e lê as legendas: o whisper erra nomes próprios e siglas. Monta as legendas como manda `hyperframes/references/captions.md`, com as cores e a posição da marca.
-5. **Composição HyperFrames** em `estudio/`: uma cena por sub-composição, a marca nas variáveis de cor e fonte, música em `<audio>` própria a ~0,14 de volume debaixo da voz. Nenhuma imagem fica parada mais de 4 s: dá-lhe movimento (aproximação lenta, deslize, recorte que entra, gráfico que cresce). Zooms suaves, sem tremer (ease `power2.inOut` ou `sine.inOut`, nunca saltos).
-6. **Check:** `hyperframes check --json`, corrige todos os erros. Depois `hyperframes snapshot` a meio de cada cena e olha para as imagens.
+2. **Plano em 5 a 10 linhas** (o que entra, por que ordem, quanto tempo, que estilo), com o tempo total. **Tempo de leitura:** texto no ecrã com no máximo ~2,5 palavras por segundo em que fica visível; se não couber, corta palavras ou dá mais tempo à cena. Mostra o plano e espera pelo OK, a não ser que a pessoa tenha pedido "sem paragens".
+3. **Demo de 10 s primeiro.** Antes do vídeo inteiro, faz render de uma cena de ~10 s com o look final e mostra-a. Uma cena errada já construída gasta muito mais quota do que um plano ou uma demo: no Antigravity grátis a quota é semanal. Só depois do OK constróis o resto. Se a peça inteira tem 10 s ou menos, o primeiro rascunho é a demo.
+4. **Cortes:** `cortar.mjs` com um `plano_cortes.json` (segmentos, velocidades, caixas a desfocar). Corta sempre em silêncios ou em ecrã parado, nunca a meio de uma palavra ou de um movimento.
+5. **Voz e legendas:** primeiro nivela a voz: `nivelar.mjs --entrada voz/<take> --saida estudio/assets/voz.wav` (−14 LUFS, sem distorcer; uma gravação crua costuma vir a −25/−30). Depois `transcrever.mjs --audio <voz> --guiao <texto.txt>` → `assets/palavras.json` (texto do guião, tempos da voz) e `assets/legendas.srt`. Sem texto, corre sem `--guiao` e lê as legendas: o whisper erra nomes próprios e siglas. Monta as legendas como manda `hyperframes/references/captions.md`, com as cores e a posição da marca.
+6. **Composição HyperFrames** em `estudio/`: uma cena por sub-composição, a marca nas variáveis de cor e fonte, música em `<audio>` própria a ~0,14 de volume debaixo da voz. Nenhuma imagem fica parada mais de 4 s: dá-lhe movimento (aproximação lenta, deslize, recorte que entra, gráfico que cresce). Zooms suaves, sem tremer (ease `power2.inOut` ou `sine.inOut`, nunca saltos).
+7. **Check:** `hyperframes check --json`, corrige todos os erros. Depois `hyperframes snapshot` a meio de cada cena e olha para as imagens.
+8. **Blocos reutilizáveis:** quando uma cena fica boa (um título, um contador, um gráfico, a passagem da cara para o canto), guarda-a em `estudio/blocos/<nome>.html` com as cores e os textos em variáveis. No vídeo seguinte, reutiliza-os em vez de os escrever de novo: sai mais rápido e gasta menos quota.
 
 ## 6. Render
 
@@ -90,12 +107,12 @@ Receitas passo a passo em `referencias/casos.md`. Lê a do caso escolhido antes 
 
 ## 7. Verificar (obrigatório antes de mostrar)
 
-`node <esta pasta>/scripts/verificar.mjs --video out/<nome>.mp4` escreve `out/VERIFICACAO.md`:
+`node <esta pasta>/scripts/verificar.mjs --video out/<nome>.mp4` (com `--sem-som` nos insertos mudos de propósito) escreve `out/VERIFICACAO.md`:
 - nada parado mais de 4 s; pelo menos 60 % do tempo em movimento;
 - sem ecrãs pretos; volume a −14 LUFS ± 2 e pico abaixo de −1 dBTP;
 - uma folha de imagens a cada 2 s.
 
-**Olha para todas as folhas:** texto cortado ou fora do ecrã, legendas tapadas, contas ou e-mails visíveis, cenas repetidas, erros de português. Se algo falhar, corrige e volta a verificar. Na entrega, diz em 3 linhas: o que fizeste, o que mediste (números) e o que deves rever com os teus olhos e ouvidos (o som não se vê nas imagens).
+**Olha para todas as folhas:** texto cortado ou fora do ecrã, legendas tapadas, contas ou e-mails visíveis, cenas repetidas, erros de português, objetos que se atravessam, cenas que não batem com o que a voz diz. Se algo falhar, corrige e volta a verificar. Na entrega, diz em 3 linhas: o que fizeste, o que mediste (números) e o que deves rever com os teus olhos e ouvidos (o som não se vê nas imagens).
 
 ## 8. Notas → a skill aprende
 

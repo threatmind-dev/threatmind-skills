@@ -35,7 +35,9 @@ if (comAudio) {
     while (r > 100) { tempos.push(100); r /= 100; }
     while (r < 0.5) { tempos.push(0.5); r /= 0.5; }
     tempos.push(r);
-    fc += `[t${i}]atrim=start=${s.de}:end=${s.ate},asetpts=PTS-STARTPTS,${tempos.map((x) => `atempo=${x}`).join(",")}[a${i}];`;
+    // fades de 12 ms em cada ponta: os cortes não estalam
+    const dd = (s.ate - s.de) / s.vel, f = Math.min(0.012, dd / 4);
+    fc += `[t${i}]atrim=start=${s.de}:end=${s.ate},asetpts=PTS-STARTPTS,${tempos.map((x) => `atempo=${x}`).join(",")},afade=t=in:d=${f},afade=t=out:st=${(dd - f).toFixed(4)}:d=${f}[a${i}];`;
   });
   fc += segs.map((_, i) => `[v${i}][a${i}]`).join("") + `concat=n=${n}:v=1:a=1[cv][ca];`;
 } else {
