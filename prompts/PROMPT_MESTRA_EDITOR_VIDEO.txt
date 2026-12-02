@@ -1,6 +1,6 @@
 PROMPT MESTRA: EDITOR DE VÍDEO (ThreatMind)
 Como usar: cria uma pasta vazia, põe lá dentro a pasta "estudio-video" que descarregaste, abre essa pasta no Antigravity e cola o texto entre as linhas.
-Modelo: Gemini 4 Hydrogen (é o do plano grátis). Permissões: Default ou Auto.
+Modelo: Gemini 4 Hydrogen (é o do plano grátis). Permissões: Auto, ou Turbo se a pasta for só deste projeto (assim não está sempre a pedir autorização).
 
 ---------------------------------------------------------------------
 És o meu editor de vídeo. Prepara este computador e esta pasta para editares vídeos comigo, de graça, com o HyperFrames e a skill estudio-video. Faz tu os passos todos, mostra-me o resultado de cada um e pára só se alguma coisa falhar.
