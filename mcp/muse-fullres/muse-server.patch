@@ -1,0 +1,39 @@
+diff --git a/muse-server.mjs b/muse-server.mjs
+--- a/muse-server.mjs
++++ b/muse-server.mjs
+@@ -27,6 +27,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
+ import { z } from 'zod'
+ import { driver } from './muse-driver.mjs'
+ import { startShim } from './muse-openai-shim.mjs'
++import { fullMedia } from './muse-fullres.mjs' // ThreatMind add-on: muse_media_full
+ 
+ const log = (...a) => console.error('[muse-mcp]', ...a)
+ const asText = (obj) => ({ content: [{ type: 'text', text: JSON.stringify(obj, null, 2) }] })
+@@ -156,6 +157,27 @@ export function buildServer() {
+     wrap(async ({ chat, download, dir }) => driver.chatMedia(chat, { download: !!download, dir })),
+   )
+ 
++  // ThreatMind add-on: full-resolution download (+ last frame for chaining clips)
++  server.registerTool(
++    'muse_media_full',
++    {
++      title: 'Muse media, full resolution',
++      description: 'Download the generated images/videos of the last N assistant messages at FULL resolution (muse_media only gets thumbnails). With last_frame=true also saves the last frame of each video as PNG, to attach to the next muse_chat for a seamless continuation.',
++      inputSchema: {
++        dir: z.string().describe('Absolute directory to save into.'),
++        messages: z.number().int().positive().max(20).optional().describe('How many of the latest assistant messages to scan (default 1).'),
++        prefix: z.string().optional().describe('File name prefix (default muse).'),
++        last_frame: z.boolean().optional().describe('Also extract each video last frame as PNG (needs ffmpeg on PATH).'),
++        chat: z.union([z.string(), z.number()]).optional().describe('Chat to open first (title, index, URL, or id).'),
++      },
++    },
++    wrap(async ({ dir, messages, prefix, last_frame, chat }) => {
++      if (chat !== undefined && chat !== null && chat !== '') await driver.openChat(chat)
++      const page = await driver.requirePage()
++      return fullMedia(page, { dir, messages: messages || 1, prefix: prefix || 'muse', lastFrame: !!last_frame })
++    }),
++  )
++
+   server.registerTool(
+     'muse_dump_dom',
+     {

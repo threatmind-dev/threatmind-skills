@@ -8,6 +8,7 @@ As skills e prompts que usamos nos vídeos do canal ThreatMind, em português de
 |---|---|
 | `skills/estudio-video/` | Editor de vídeo grátis no teu computador, com HyperFrames: marca, cortes, legendas palavra a palavra, shorts 9:16, voz grátis da Google e verificação antes de entregar. Testado com o HyperFrames 0.10.1. |
 | `prompts/PROMPT_MESTRA_EDITOR_VIDEO.txt` | A prompt que instala e prepara tudo no Antigravity (ou no Claude Code). |
+| `mcp/muse-fullres/` | Complemento não oficial para o Muse-Chat-MCP: imagens e vídeos do Muse em resolução total e o último frame de cada vídeo, para filmes longos sem saltos. Lê o aviso lá dentro. |
 
 ## Como usar a estudio-video
 
