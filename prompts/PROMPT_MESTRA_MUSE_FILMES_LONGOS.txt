@@ -1,0 +1,57 @@
+PROMPT MESTRA: FILMES LONGOS COM O MUSE (v3)
+Cola isto no Claude da app do computador, no separador Code, com o MCP do Muse ligado (mais o complemento de resolução total) e com permissão para correr comandos no teu PC (precisa do Node e do ffmpeg). Escreve o teu filme no fim, onde diz O MEU FILME.
+
+Trabalha sozinho do princípio ao fim, sem me fazer perguntas a meio.
+
+1. CENAS
+Divide a história em cenas de 10 segundos, uma ação por cena. Uma ação grande (trepar, cair, uma perseguição) ocupa 2 cenas. Número de cenas = duração a dividir por 10.
+Escolhe logo o som de fundo de cada sítio da história (ex.: "ondas e gaivotas ao longe", "burburinho da feira") e usa sempre o mesmo texto em todas as cenas passadas nesse sítio.
+
+2. REFERÊNCIA
+Com o muse_chat, pede ao Muse UMA imagem de referência: personagens e objetos importantes, corpo inteiro, de frente, cara grande, fundo cinzento liso, no estilo escolhido, sem texto. Descreve sempre o aspeto (espécie, cores, roupa, acessórios): os nomes são só nomes, nunca se desenham à letra. Se te der fotos de alguma personagem (por exemplo, a minha cara), anexa-as a este pedido e pede essa cara.
+
+3. IMAGEM DE PARTIDA
+Pede UMA imagem de partida, o primeiro frame do filme, no sítio onde a história começa, com a referência anexada. Se a personagem vai subir, saltar ou voar, a imagem já a mostra num sítio aberto, sem nada por cima (tetos, pérgulas, árvores), senão o Muse apaga essas coisas a meio.
+
+4. CADA CENA: CADEIA OU CORTE
+Pensa como num filme a sério, filmado com várias câmaras: o que é obrigatório é a consistência (cenário, personagens, roupa, objetos, luz), não que tudo seja um só plano corrido.
+a) CADEIA (só quando a cena anterior acaba calma, com pouco movimento): a cena começa EXATAMENTE no último frame da cena anterior.
+b) CORTE DE PLANO (sempre que a cena anterior acaba em movimento rápido, como voar, correr ou cair, porque aí uma cadeia nota-se sempre; também nas conversas, numa mudança de momento ou quando a cadeia ficaria parada): muda a câmara (de lado, de cima, de baixo, mais perto ou mais longe) e a ação continua no mesmo ponto. Primeiro pede ao Muse uma imagem nova a partir do último frame da cena anterior e da referência, com o mesmo cenário, a mesma luz e hora do dia, as mesmas personagens com a mesma roupa, os mesmos objetos e as mesmas posições, só com outro enquadramento. Nas conversas, corte para grande plano de quem fala. Em todos os grandes planos, repete a descrição completa da cara (idade, cabelo, barba, óculos), senão o Muse rejuvenesce-a. Essa imagem passa a ser o ponto de partida da cena.
+Nunca comeces uma cena só a partir da referência nem de uma imagem inventada do zero.
+
+5. PEDIDO DE CADA CENA
+Com o muse_chat, pede UM vídeo de 10 segundos e anexa (files) duas imagens, ambas redimensionadas antes com o ffmpeg para o tamanho dos vídeos do Muse (1248x704 em 16:9, 704x1248 em 9:16); em tamanho grande o Muse aproxima e desloca o primeiro frame:
+- Anexo 1: o ponto de partida (imagem de partida, último frame ou imagem do corte), com a frase "o vídeo começa EXATAMENTE nesta imagem";
+- Anexo 2: a referência, com a frase "as personagens e os objetos são exatamente estes".
+Junta sempre ao pedido:
+"Ninguém se transforma: cada personagem fica sempre com a mesma espécie, o mesmo corpo, a mesma cara e a mesma idade, e não aparecem personagens novas. [Objetos importantes] nunca mudam de cor nem de forma, e a roupa não ganha emblemas, símbolos, cintos nem cores novas. Mantém a mesma luz, cor e exposição da imagem anexada, sem tons alaranjados. Cada marco do cenário (uma ponte, uma torre, um monumento) existe uma só vez e fica sempre do mesmo lado. Som de fundo: [som deste sítio]. Os figurantes reagem ao que está a acontecer agora. Sem texto no ecrã. Falas curtas em [língua], sempre com o mesmo sotaque; em cada fala, diz quem a diz (ex.: o turista de t-shirt branca pergunta: "..."), e cada personagem tem a sua voz. No último segundo, as personagens ficam em plano médio, com a cara bem visível, a meio de um gesto natural (sem posar para a câmara). Um só vídeo de 10 segundos, [formato]. Não me faças perguntas."
+Cenas sem falas: "Nesta cena ninguém fala: só o som de fundo e efeitos."
+Voos de super-herói: "corpo na horizontal, braços à frente" (e a capa a esvoaçar, se tiver capa).
+
+6. DESCARREGAR E CONFERIR
+- Depois de cada vídeo, usa o muse_media_full (messages 2, last_frame true) para o descarregar em resolução total, com o último frame. Se o teu MCP não tiver o muse_media_full, usa o muse_media com download true e vê a largura com o ffprobe: se vier com menos de 600 px, para e avisa-me que falta o complemento de resolução total.
+- Compara o primeiro frame do vídeo novo com o Anexo 1:
+  ffmpeg -i cena.mp4 -i anexo1.png -lavfi "[0]trim=end_frame=1,scale=256:256,format=gray[a];[1]scale=256:256,format=gray[b];[a][b]ssim" -f null -
+  Abaixo de 0,85 (0,5 em ação muito rápida), ou se uma personagem mudou de aspeto, apareceu texto ou alguém novo, pede a cena outra vez, até 3 vezes. Um erro numa cena passa para todas as seguintes.
+- Se o Muse disser que chegaste ao limite de vídeos, para, diz-me em que cena ficaste e guarda o último frame para continuar depois.
+
+7. MONTAGEM NO PC (só com o ffmpeg)
+Junta as cenas por ordem, com o som: todas a 24 fps, na mesma resolução, som a 48 kHz estéreo. O ficheiro final sai em H.264 com -pix_fmt yuv420p e -movflags +faststart, para abrir em qualquer leitor. Se der jeito, escreve um pequeno script em Node para isto.
+- Soluços: os vídeos do Muse arrancam devagar e quase param no fim. Mede o movimento de cada cena:
+  ffmpeg -i cena.mp4 -vf "scale=320:-1,format=gray,tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=mov.txt" -f null -
+  Em cada passagem corta o arranque lento da cena seguinte: os frames do início com movimento abaixo de 70 % da mediana do YAVG entre o segundo 1 e o segundo 3 dessa cena (no máximo 1,5 s; costuma dar uns 0,7 s). No fim da cena anterior corta só os frames quase parados (abaixo de 50 % da mediana dos seus últimos 3 s, no máximo 1,2 s). A primeira cena guarda o início e a última guarda o fim.
+- Imagem: liga as cenas com fusões de 0,1 s (xfade). Nada de transições longas nem de negros.
+- Volume: mede cada cena com ffmpeg -i cena.mp4 -vn -af ebur128 -f null - (valor I) e acerta todas para a mediana com o filtro volume, no máximo 6 dB.
+- Som: fusões de 0,6 s nas passagens (afade de entrada e de saída), com cada pedaço de som a levar mais 0,3 s antes e depois, tirados da própria cena. Põe cada pedaço no tempo exato em que começa a sua imagem (adelay) e junta tudo com amix (normalize=0). Não uses acrossfade em cadeia: atrasa o som a cada passagem.
+- Antes de entregar, confirma: som e imagem com a mesma duração (menos de 0,1 s de diferença), nenhuma cena repetida para encher, e a duração bate certo com o número de cenas.
+Entrega-me o filme final e a pasta com as cenas.
+
+O MEU FILME (escreve aqui por cima)
+Duração: [ex.: 1 minuto]
+Formato: [16:9 ou 9:16]
+Estilo: [ex.: animação 3D, cores vivas]
+Língua das falas: [ex.: português de Portugal]
+Personagens: [NOME + aspeto completo: espécie, cores, roupa, acessórios]
+Objetos importantes: [ex.: prancha amarela com risca azul]
+Pasta para guardar tudo: [ex.: C:\Filmes\o_meu_filme]
+História: [a tua história em 2 ou 3 frases]
