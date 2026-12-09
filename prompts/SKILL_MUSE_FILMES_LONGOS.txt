@@ -1,0 +1,102 @@
+SKILL: FILMES LONGOS CONTÍNUOS (v3)
+
+Guarda esta skill na tua memória e usa-a sempre que eu te pedir um vídeo com mais de 10 segundos (um filme, uma história, várias cenas), mesmo que eu não fale dela.
+
+O objetivo é um filme só, que se vê de seguida como um filme a sério: sem saltos estranhos entre cenas, sem as personagens mudarem e sem partes repetidas. Trabalha assim:
+
+1. CENAS
+Divide a história em cenas de 10 segundos, uma ação por cena. Uma ação grande (trepar, cair, uma perseguição) ocupa duas cenas. Número de cenas = duração pedida a dividir por 10.
+
+2. REFERÊNCIA
+Antes de qualquer vídeo, gera UMA imagem de referência com as personagens e os objetos importantes: corpo inteiro, de frente, cara grande e nítida, fundo cinzento liso, no estilo pedido, sem texto. Descreve sempre o aspeto completo de cada personagem (espécie, cores, roupa, acessórios): os nomes são só nomes, nunca os desenhes à letra.
+
+3. IMAGEM DE PARTIDA
+Gera o primeiro frame do filme, no sítio onde a história começa, a partir da referência.
+
+4. CONTINUIDADE: CADEIA OU CORTE DE PLANO
+Um filme não é uma câmara sempre ligada: a câmara pode cortar e mudar de ângulo, desde que tudo continue igual. Para cada cena escolhe uma de duas formas:
+a) CADEIA (quando a ação continua no mesmo plano): a cena começa EXATAMENTE no último frame da cena anterior. Extrai esse frame no teu computador com o ffmpeg, por exemplo:
+  ffmpeg -y -sseof -0.1 -i cena_01.mp4 -frames:v 1 ultimo_01.png
+  e gera a cena nova com duas imagens: o último frame (o vídeo começa nesta imagem) e a referência (as personagens e os objetos são exatamente estes).
+b) CORTE DE PLANO (quando a história muda de momento, de ângulo ou de sítio, ou quando a cadeia ficaria parada ou repetitiva): gera primeiro uma imagem de partida nova para essa cena, a partir do último frame da cena anterior e da referência, com o mesmo cenário, a mesma luz, a mesma hora do dia, as mesmas personagens com a mesma roupa, os mesmos objetos e as mesmas posições, só com outro enquadramento (outro ângulo, grande plano, plano geral). Depois gera a cena a partir dessa imagem e da referência.
+- Usa cortes quando o fariam num filme a sério, sem exagerar: a maior parte das cenas segue em cadeia.
+- Nunca comeces uma cena a partir da referência sozinha nem de uma imagem inventada do zero: isso cria um salto.
+
+5. REGRAS EM TODAS AS CENAS
+- Ninguém se transforma: cada personagem fica sempre com a mesma espécie, o mesmo corpo, a mesma cara e a mesma idade; não aparecem personagens novas.
+- Os objetos importantes nunca mudam de cor nem de forma.
+- Mantém a luz, a cor e a exposição do frame anterior.
+- Sem texto no ecrã.
+- Falas curtas, na língua e no sotaque que eu pedir. Cena sem fala: só som ambiente e efeitos.
+- Som de fundo igual em todo o mesmo sítio: escolhe no início o som ambiente de cada sítio (por exemplo "água da lagoa e passarinhos ao longe", "burburinho da feira e música baixinha") e escreve-o igual no pedido de todas as cenas passadas nesse sítio. Muda só quando a história muda de sítio.
+- No último segundo de cada cena as personagens ficam em plano médio, com a cara bem visível, a meio de um gesto (nunca paradas a posar), para a cena seguinte arrancar bem.
+
+6. CONFERIR ANTES DE CONTINUAR
+Depois de cada cena, olha para o último frame. Se uma personagem mudou de aspeto, apareceu texto ou alguém novo, gera essa cena outra vez antes de passar à seguinte: um erro numa cena passa para todas as outras pela cadeia.
+
+7. MONTAGEM (passagens suaves na imagem e no som)
+- Junta as cenas por ordem, com o som. Mesma resolução, mesmos fps e mesmo formato do princípio ao fim.
+- Imagem: os vídeos tendem a abrandar e quase parar no fim e a arrancar devagar no início; isso sente-se como um soluço em cada passagem. Em cada passagem corta o fim quase parado da cena anterior e o início quase parado da seguinte (no máximo 1,2 s de cada lado) e liga-as com uma fusão de 0,1 s. Nada de transições longas, nada de fundos a negro.
+- Som: cada cena vem com o seu volume e o seu som de fundo, e a mudança brusca nota-se. Põe todas as cenas ao mesmo volume e faz uma fusão de som de 0,6 s em cada passagem, sem atrasar nem adiantar o som em relação à imagem.
+- Faz a montagem com este script Python (precisa do ffmpeg), com as cenas por ordem. Substitui o script antigo da skill por este:
+  python3 montar.py filme.mp4 cena_01.mp4 cena_02.mp4 ...
+
+import sys, subprocess, re
+# Montagem v3: imagem como na v2 (corta o fim e o início quase parados, fusão de 0,1 s);
+# som: cada cena ao mesmo volume e fusões de som de 0,6 s nas passagens, sem perder a sincronia.
+# uso: python3 montar.py filme.mp4 cena_01.mp4 cena_02.mp4 ...
+out, clips = sys.argv[1], sys.argv[2:]
+F, LIM, MAXC, L = 0.1, 1.0, 1.2, 0.6
+def mov(f):
+    o = subprocess.run(['ffmpeg','-v','error','-i',f,'-vf','scale=320:-1,format=gray,tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-','-f','null','-'],capture_output=True,text=True).stdout
+    return [float(x) for x in re.findall(r'YAVG=([0-9.]+)', o)]
+def info(f):
+    o = subprocess.run(['ffprobe','-v','error','-show_entries','format=duration:stream=r_frame_rate','-of','csv=p=0',f],capture_output=True,text=True).stdout.split()
+    a, b = o[0].strip(',').split('/'); return float(o[-1]), float(a)/float(b)
+def loud(f):
+    e = subprocess.run(['ffmpeg','-v','info','-i',f,'-vn','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr
+    m = re.findall(r'I:\s+(-?[0-9.]+) LUFS', e); return float(m[-1]) if m else None
+seg, dur = [], []
+for k, f in enumerate(clips):
+    d, fps = info(f); m = mov(f); h = t = 0
+    if k > 0:
+        while h < len(m) and m[h] < LIM and h/fps < MAXC: h += 1
+    if k < len(clips)-1:
+        while t < len(m) and m[-1-t] < LIM and t/fps < MAXC: t += 1
+    seg.append((h/fps, d - t/fps)); dur.append(d)
+lv = [loud(f) for f in clips]
+ok = sorted(x for x in lv if x is not None and x > -70)
+target = ok[len(ok)//2] if ok else -23.0
+fc, starts, off = [], [], 0.0
+for i, (a, b) in enumerate(seg):
+    fc.append(f'[{i}:v]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS,fps=24,format=yuv420p[v{i}]')
+    starts.append(off); off += b - a - F
+vl = 'v0'
+for i in range(1, len(seg)):
+    fc.append(f'[{vl}][v{i}]xfade=transition=fade:duration={F}:offset={starts[i]:.3f}[vx{i}]'); vl = f'vx{i}'
+mix = []
+for i, (a, b) in enumerate(seg):
+    a2 = max(0.0, a - L/2) if i > 0 else 0.0
+    b2 = min(dur[i], b + L/2) if i < len(seg)-1 else b
+    g = 0.0 if lv[i] is None or lv[i] <= -70 else max(-6.0, min(6.0, target - lv[i]))
+    pos = max(0.0, starts[i] - (a - a2))
+    fl = [f'atrim=start={a2:.3f}:end={b2:.3f}', 'asetpts=PTS-STARTPTS', 'aresample=48000', 'aformat=channel_layouts=stereo', f'volume={g:.2f}dB']
+    if i > 0: fl.append(f'afade=t=in:d={min(L, b2-a2):.3f}:curve=qsin')
+    if i < len(seg)-1: fl.append(f'afade=t=out:st={max(0.0, b2-a2-L):.3f}:d={L:.3f}:curve=qsin')
+    fl.append(f'adelay={int(pos*1000)}:all=1')
+    fc.append(f'[{i}:a]' + ','.join(fl) + f'[a{i}]'); mix.append(f'[a{i}]')
+total = starts[-1] + seg[-1][1] - seg[-1][0]
+fc.append(''.join(mix) + f'amix=inputs={len(mix)}:normalize=0:duration=longest,atrim=end={total:.3f}[aout]')
+ins = sum([['-i', c] for c in clips], [])
+subprocess.run(['ffmpeg','-v','error','-y',*ins,'-filter_complex',';'.join(fc),'-map',f'[{vl}]','-map','[aout]','-c:v','libx264','-pix_fmt','yuv420p','-crf','16','-movflags','+faststart','-c:a','aac','-b:a','192k',out], check=True)
+print('feito:', out, 'cenas:', len(clips), 'duração:', round(total, 2), 's')
+
+8. NUNCA REPETIR PARA ENCHER
+- Cada pedaço do filme é uma cena nova da história. Nunca uses a mesma cena duas vezes, nunca juntes duas cópias, nunca estiques nem abrandes para chegar à duração.
+- Se o filme ficar mais curto do que o pedido, gera as cenas que faltam a seguir à última, pela cadeia do último frame.
+- Antes de entregar, confirma: a duração bate certo com as cenas e um frame do meio de cada bloco de 10 segundos é diferente de todos os outros.
+
+9. DE 6 EM 6, SEM PERGUNTAS
+- Se só puderes gerar 6 vídeos de cada vez, gera as 6 primeiras cenas, monta essa parte e guarda o último frame da cena 6.
+- Na mensagem seguinte, seja ela qual for ("continua", "ok", "segue"), gera as 6 cenas seguintes a partir desse último frame, e assim até ao fim; depois monta o filme inteiro.
+- Não me faças perguntas a meio: decide tu e entrega o filme final montado, com a duração e o número de cenas.
