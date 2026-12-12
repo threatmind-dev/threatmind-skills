@@ -1,0 +1,15 @@
+Usa a skill rea-video. Trabalha na pasta D:\ThreatMind-Work\REAVideo\viral (caminhos absolutos). O vídeo viral que quero estudar é viral.mp4, que está nessa pasta.
+
+1. Se o comando rea-video ainda não existir, instala-o num ambiente virtual dentro desta pasta (.venv), seguindo o setup da skill. Não instales nada no Python do sistema.
+2. Desmonta o viral.mp4 com o rea-video (decompose para a pasta out). Depois faz tu a revisão visual: és tu o VLM, por isso vês os planos e corres o review e o apply-review. O apply-review demora uns minutos e não está parado.
+3. Com o VIDEO.md, escreve um GUIA.md deste formato para eu usar com conteúdo meu: a estrutura beat a beat com tempos, o que se troca (personagens, contadores, frases), o visual com números (posições em %, cores hex, tamanhos de letra a 1080x1920), o movimento, o som e como se faz em código sem IA paga. No fim, uma lista "trocar o tema".
+4. Usa o GUIA.md para fazer um short NOSSO, com a mesma estrutura e o tema abaixo, num único demo\index.html em canvas para o HyperFrames: um div #root com data-composition-id="root", data-width="1080", data-height="1920" e data-duration="30", e tudo desenhado numa função renderAt(t) chamada no evento hf-seek (nada de requestAnimationFrame, timers ou Math.random sem semente). Personagens grandes, a ocupar o meio do ecrã, muita ação e movimento no cenário, um clímax forte perto do fim, textos legíveis num telemóvel (nada abaixo de 40 px, números dos contadores com pelo menos 90 px) e contadores que nunca descem.
+5. Renderiza com: npx -y hyperframes@0.10.20 render D:\ThreatMind-Work\REAVideo\viral\demo -o D:\ThreatMind-Work\REAVideo\viral\demo.mp4 -q draft -w 2
+   Depois tira 8 frames com o ffmpeg, vê-os e faz uma ronda de correção (grava em demo_v2.mp4).
+
+O meu tema: três pinguins a aprender a voar, 365 dias.
+- PREGUIÇA: tenta uma vez, cai na neve e fica deitado a comer peixe.
+- ATALHO: cola penas de gaivota e um foguete, sobe e cai sempre.
+- TREINO: salta, bate as asas e treina todos os dias, cada vez mais alto.
+Contadores: metros voados por cada um. Frases dos outros: "PINGUINS NÃO VOAM", "ÉS PESADO DEMAIS", "TEVE SORTE". Final: "QUAL DELES ÉS TU?".
+Visual nosso: pinguins fofos e redondos, cores vivas, um glaciar com mar azul, neve a cair e uma aurora boreal que aparece no dia 365. No clímax, o TREINO levanta voo por cima do glaciar.
