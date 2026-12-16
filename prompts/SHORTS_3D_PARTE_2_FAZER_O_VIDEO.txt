@@ -1,0 +1,34 @@
+Agora a Parte 2, na mesma pasta, seguindo a BIBLIA_DO_ESTILO.md.
+
+PARTE 2 — Fazer o vídeo (5 etapas)
+
+Com a BIBLIA_DO_ESTILO.md, faz um vídeo novo neste estilo. Vai por etapas e, no fim de cada uma, diz-me numa frase o que ficou feito.
+
+Etapa 1 — Pergunta-me isto e espera pela resposta:
+- formato: vertical 9:16, 1080x1920 (short de 45 a 60 segundos), ou horizontal 16:9, 1920x1080 (vídeo mais longo);
+- língua da voz: português de Portugal, português do Brasil ou inglês;
+- tema: propõe 5 histórias verdadeiras e surpreendentes que encaixem no estilo (uma linha cada, com a fonte), ou eu dou-te o meu guião.
+
+Etapa 2 — Guião e voz:
+- guião em blocos de 2 a 5 segundos: o que se diz e o que se vê;
+- voz com o edge-tts: pt-PT-DuarteNeural ou pt-PT-RaquelNeural; pt-BR-AntonioNeural ou pt-BR-FranciscaNeural; en-US-GuyNeural;
+- tempos de cada palavra num timings.json (no edge-tts 7 tens de pedir boundary="WordBoundary");
+- se o edge-tts falhar, espera uns segundos e tenta outra vez (até 3 vezes);
+- efeitos sonoros curtos só onde há ação, e o som final a -14 LUFS.
+
+Etapa 3 — A cena 3D:
+- projeto Vite + Three.js;
+- personagens e mundo como diz a bíblia;
+- tudo comandado por uma função setTime(t), para cada frame sair sempre igual;
+- câmara de cinema: movimentos suaves, nunca parada mais de 3 segundos;
+- legendas palavra a palavra, certas com o timings.json, com todos os acentos.
+
+Etapa 4 — Verificação:
+- abre a cena com o Playwright sem janela (skill webapp-testing);
+- tira uma imagem de cada bloco, olha para elas e corrige o que estiver mal;
+- zero erros na consola e zero erros de WebGL.
+
+Etapa 5 — Render:
+- grava frame a frame a 30 fps e junta a voz com o FFmpeg (libx264, crf 18, yuv420p, AAC 192k, faststart);
+- confirma a duração e vê 5 frames ao acaso;
+- abre o vídeo e diz-me onde ficou.

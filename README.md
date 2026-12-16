@@ -9,6 +9,7 @@ As skills e prompts que usamos nos vídeos do canal ThreatMind, em português de
 | `skills/estudio-video/` | Editor de vídeo grátis no teu computador, com HyperFrames: marca, cortes, legendas palavra a palavra, shorts 9:16, voz grátis da Google e verificação antes de entregar. Testado com o HyperFrames 0.10.1. |
 | `prompts/PROMPT_MESTRA_EDITOR_VIDEO.txt` | A prompt que instala e prepara tudo no Antigravity (ou no Claude Code). |
 | `pacotes/shorts-3d-16-estilos.zip` | Shorts animados em 3D, de graça, com o Antigravity: os 16 estilos (e o 17.º de oferta), o estúdio, o clonador de canais e as três partes para colar. Descompacta numa pasta e pede ao Antigravity para seguir o `INSTALAR.md`. |
+| `prompts/SHORTS_3D_PARTE_0…2_*.txt` | As três partes dos shorts 3D, cada uma num ficheiro, para o caminho à mão: a Parte 0 prepara o computador, a Parte 1 estuda o estilo e a Parte 2 faz o vídeo. Abre a página Raw, copia o texto todo e cola no Antigravity, uma de cada vez. |
 | `mcp/muse-fullres/` | Complemento não oficial para o Muse-Chat-MCP: imagens e vídeos do Muse em resolução total e o último frame de cada vídeo, para filmes longos sem saltos. Lê o aviso lá dentro. |
 
 ## Como usar a estudio-video

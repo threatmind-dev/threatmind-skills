@@ -1,0 +1,32 @@
+Pasta de trabalho: a pasta que abriste no Antigravity (guarda lá tudo o que fizeres).
+
+PARTE 0 — Preparar o computador (faz-se uma vez)
+
+Vamos preparar este computador para fazer vídeos animados em 3D com código. Trabalha sozinho, diz-me numa frase o que estás a fazer em cada passo e, quando acabares, pára e espera por mim.
+
+1. Vê que sistema é este (Windows, Mac ou Linux) e usa sempre os comandos certos para ele. No Windows usa o PowerShell e instala os programas com o winget.
+
+2. Confirma estas 6 ferramentas e instala as que faltarem:
+   - Node.js com npm
+   - Python 3 com pip
+   - edge-tts (pip install edge-tts)
+   - FFmpeg
+   - Google Chrome ou Chromium
+   - yt-dlp
+
+3. Confirma estas 5 skills na pasta de skills do Antigravity (~/.gemini/config/skills) e instala as que faltarem. Para cada uma, clona o repositório com git para uma pasta temporária e copia só as pastas que têm um SKILL.md:
+   - threejs-skills: https://github.com/CloudAI-X/threejs-skills (as 13 pastas dentro de skills)
+   - rea-video: https://github.com/JuneYaooo/rea-video (segue o README dele, incluindo o programa em Python num ambiente virtual próprio)
+   - claude-video, a skill /watch: https://github.com/bradautomates/claude-video
+   - cinematic-skills, só a shot-director: https://github.com/AustinZ21/cinematic-skills
+   - webapp-testing: https://github.com/anthropics/skills (só a pasta skills/webapp-testing), mais o Playwright para Python e o Chromium dele
+
+4. Faz um teste rápido a tudo:
+   - 3 segundos de voz com o edge-tts, voz pt-PT-RaquelNeural;
+   - converte esse som com o FFmpeg;
+   - abre uma página em branco com o Playwright, sem janela;
+   - pede a versão ao yt-dlp.
+
+5. Mostra-me uma tabela com: peça | versão | Pronto, Alternativa ou Falta | o que fizeste.
+
+6. Pára aqui e espera pela Parte 1.

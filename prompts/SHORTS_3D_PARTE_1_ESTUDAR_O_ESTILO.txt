@@ -1,0 +1,21 @@
+Agora a Parte 1. Trabalha na mesma pasta.
+
+PARTE 1 — Estudar o estilo (a bíblia do estilo)
+
+Agora vamos estudar o estilo do canal Ricks Clips: bonecos 2D de banda desenhada a andar dentro de mundos 3D pintados à mão, com contorno a tinta, a explicar histórias estranhas, truques e física. Estes são 4 dos shorts mais vistos do canal (podes trocar por outros):
+- https://www.youtube.com/shorts/VS1Z_Q-Klt8
+- https://www.youtube.com/shorts/0m6G8pDtzNs
+- https://www.youtube.com/shorts/PL-Yro2meY4
+- https://www.youtube.com/shorts/QlDPMzGmYac
+
+1. Descarrega-os com o yt-dlp para a pasta referencias.
+2. Desmonta cada um com o rea-video (planos, cortes, legendas, voz, música e efeitos) e vê-os com o /watch (imagens e transcrição).
+3. Mede em cada um: duração, cortes por minuto, palavras por segundo, como são as legendas (letra, tamanho, cor, posição, animação), o volume da música e dos efeitos, e o que acontece nos 2 primeiros segundos.
+4. Escreve o ficheiro BIBLIA_DO_ESTILO.md com 5 pilares:
+   1. A fórmula da história: gancho, ritmo, viragem e final.
+   2. As personagens: forma, traço, cores e como se mexem.
+   3. O mundo 3D: cenários, materiais, texturas e contornos.
+   4. A luz e o acabamento: sombras, brilho, grão e cor final.
+   5. A câmara e a montagem: movimentos, duração dos planos, transições e legendas.
+   Em cada pilar põe o que viste (com o segundo do vídeo) e como se faz em Three.js.
+5. Mostra-me um resumo em 10 linhas e pára.
