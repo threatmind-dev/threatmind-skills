@@ -20,6 +20,43 @@ A ferramenta `muse_media_full`:
 
 ## Como instalar
 
+### Do zero, no Windows (testado a 18/12/2026)
+
+1. Instala o [Node.js](https://nodejs.org), o [Git](https://git-scm.com) e o [Google Chrome](https://www.google.com/chrome). O MCP abre o Chrome, e o Windows só traz o Edge.
+2. Abre o PowerShell normal, sem administrador: tecla Windows, escreves PowerShell, Enter. Se acabaste de instalar o Node ou o Git, fecha e volta a abrir o PowerShell.
+3. Cola um comando de cada vez e espera que acabe:
+
+   ```
+   git clone https://github.com/duclm1x1/Muse-Chat-MCP.git
+   cd Muse-Chat-MCP
+   git checkout 6c00e8c
+   npm.cmd install
+   curl.exe -O https://raw.githubusercontent.com/threatmind-dev/threatmind-skills/main/mcp/muse-fullres/muse-fullres.mjs
+   curl.exe -O https://raw.githubusercontent.com/threatmind-dev/threatmind-skills/main/mcp/muse-fullres/muse-server.patch
+   git apply muse-server.patch
+   ```
+
+   O que deves ver:
+   - o `git checkout` mostra um aviso comprido em inglês ("detached HEAD"), que é normal;
+   - o `npm.cmd install` acaba com "added 96 packages", e o aviso "1 high severity vulnerability" também é normal;
+   - o `git apply` não mostra nada, o que quer dizer que correu bem.
+
+   Escreve-se `npm.cmd` e `curl.exe` porque, no PowerShell do Windows, `npm install` é bloqueado pela política de scripts e `curl -O` dá erro. No Mac e no Linux, usa `npm install` e `curl -O`.
+
+4. Liga-o ao Antigravity. Numa conversa nova, cola:
+
+   > Instalei o Muse-Chat-MCP na pasta Muse-Chat-MCP, dentro da minha pasta de utilizador. Liga-o a ti como servidor MCP com o nome muse: comando node, o ficheiro muse-server.mjs dessa pasta, e as variáveis MUSE_PROFILE_DIR (a pasta .muse-profile lá dentro) e MUSE_SHIM_PORT com o valor 0. Não mexas nos outros servidores que já lá estejam.
+
+   Depois abre outra conversa nova. Se o muse não aparecer, fecha e volta a abrir o Antigravity. Em Plugins → Installed → MCP Servers tem de aparecer "muse" com a bolinha verde e 12 tools.
+
+   O `MUSE_SHIM_PORT` a `0` evita que o Muse vá abaixo se também tiveres o MCP do Flow ligado, porque os dois usam a porta 8787.
+
+5. Da primeira vez, abre-se o Chrome no Muse para entrares com a tua conta. A sessão fica guardada.
+
+São projetos abertos do GitHub. Se quiseres, pede ao Antigravity, ao Claude ou ao ChatGPT que os analisem antes de instalar.
+
+### Se já tens o Muse-Chat-MCP
+
 1. Copia `muse-fullres.mjs` e `muse-server.patch` para a pasta do Muse-Chat-MCP.
 2. Nessa pasta, corre:
 
