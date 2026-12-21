@@ -1,0 +1,131 @@
+Anijam AI: os prompts dos nossos filmes (ThreatMind)
+
+
+Os prompts que usámos no vídeo da ThreatMind sobre a Anijam, tal e qual como os escrevemos no chat do agente. Copia, troca as personagens e a história, e faz os teus.
+
+
+COMO COMEÇAR
+1. Entra em anijam.ai com a conta Google, da Apple ou com o e-mail.
+2. Na caixa do meio da página, deixa Director escolhido lá em cima e Agent no botão de baixo, à esquerda.
+3. Cola o prompt na caixa e carrega na seta amarela.
+4. No cartão dos modos, escolhe o modo e o Video Model indicados em cada filme e carrega em Confirm.
+
+
+O QUE APRENDEMOS NOS TESTES
+• As falas que queres ouvir escrevem-se palavra por palavra no prompt. Se só disseres «uma mensagem lindíssima», o modelo não inventa as palavras.
+• Lê a história e o storyboard com calma antes de gerar os clipes: corrigir no texto é mais rápido do que refazer uma cena.
+• Para falas de Portugal, escolhe Portuguese (Portugal) e descreve o sotaque nas vozes. No nosso teste, algumas vozes ainda escorregaram para o sotaque do Brasil.
+• No MV Mode, diz a roupa das personagens antes de gerar os clipes (filme 7).
+
+
+
+
+1. «UPLOAD ÀS 7H59»: FILME REALISTA FEITO COM UM PROMPT
+Modo: AI Director Mode · Video Model: Standard (MiniMax H3) · História: «A IA decide»
+
+
+Cria um filme realista de cerca de 40 segundos sobre o Leo, um criador de vídeos de IA com um hoodie preto do canal ThreatMind, que às 3 da manhã, no estúdio que tem em casa, ainda não tem pronto o vídeo patrocinado que tem de entregar às 8, até que pede ajuda a um agente de IA e o vídeo sobe às 7:59, mesmo quando nasce o sol, com falas em português de Portugal.
+
+
+No passo do estilo visual, escrevemos no chat:
+Quero realismo fotográfico, como um filme. Muda para o estilo Realistic Atmosphere.
+
+
+Filme: https://drive.google.com/file/d/1xLlYd_0i5oCCd7Nw-YhT8WFqsAIXonbQ/view?usp=sharing
+
+
+
+
+2. A ÚLTIMA CENA MUDADA PELO CHAT
+No mesmo projeto, depois do filme 1:
+
+
+Adorei o filme. Agora muda só a última cena: depois de dizer «Consegui.», o telemóvel dele vibra em cima da secretária com uma mensagem da marca a dizer «Ficou incrível!» e ele ri-se, aliviado. Não mexas nas outras cenas.
+
+
+O agente deu duas opções, Regenerate e AI Edit, e escolhemos AI Edit. A mensagem do telemóvel saiu com letras trocadas, por isso carregámos em «Continuar a editar esta versão» e escrevemos:
+O texto no ecrã do telemóvel saiu com letras trocadas. Tira as letras: no ecrã do telemóvel aparece só um emoji de fogo grande, sem texto nenhum. E a fala do Leo volta a ser «Consegui.», dita a rir-se. O resto fica igual.
+
+
+Filme: https://drive.google.com/file/d/1MPJi07aXDAAzxmaC19golWRLvZDsRoQz/view?usp=sharing
+
+
+
+
+3. EPISÓDIO 2, «O DIA SEGUINTE»
+No mesmo projeto: menu dos episódios, lá em cima, e Add Episode. No episódio 2 escolhemos cocriar com o agente e manter o estilo do Episódio 1.
+
+
+Episódio 2, «O dia seguinte»: a marca adorou o vídeo e convida o Leo para gravar no centro de cibersegurança deles, um SOC enorme em open space, com uma parede de ecrãs cheia de dashboards e mapas de ameaças. A Marta, chefe do SOC, recebe-o e mostra-lhe a sala, e a equipa toda está a ver o vídeo dele na parede de ecrãs. A Marta pergunta: «Foste tu que fizeste isto às 7:59?» e o Leo responde, meio envergonhado: «Eu e um agente de IA.» Nesse momento dispara um alarme vermelho na parede de ecrãs, a equipa toda vira-se, e a Marta olha para o Leo e diz: «Então chama lá o teu agente.» Mesmo Leo, mesmo hoodie do ThreatMind, cerca de 40 segundos, realista, falas em português de Portugal.
+
+
+No cartão das vozes:
+Antes de confirmar: o Leo tem de ter exatamente a mesma voz que teve no Episódio 1, para soar igual nos dois episódios. A Marta é nova: mulher portuguesa de Lisboa, uns 40 anos, voz firme, segura e com um tom irónico, português de Portugal.
+
+
+Filme: https://drive.google.com/file/d/1A32PO-sL2cx9Mq3y5PZruFZI-38HuSjb/view?usp=sharing
+
+
+
+
+4. «FUI DESPEDIDA PELO MEU PRÓPRIO CLONE»: ANIMAÇÃO 3D DE QUASE 2 MINUTOS
+Modo: Oscar Film Mode · Video Model: Standard (MiniMax H3) · História: «A IA decide»
+
+
+Cria um filme de animação 3D, ao estilo dos filmes da Pixar, com cerca de 2 minutos: a Sofia, uma youtuber de culinária, vai de férias uma semana e deixa um agente de inteligência artificial a tratar do canal. O agente cria um clone digital dela, mais sorridente e perfeito, que grava receitas todos os dias, e o canal passa de mil para um milhão de subscritores. A Sofia vê as notificações na praia, sem acreditar. Quando volta, encontra o clone no ecrã do estúdio, a falar com os fãs em direto. O clone diz: «Olá, Sofia! Descansa, eu trato de tudo.» E a Sofia, de mala na mão, responde: «Fui despedida pelo meu próprio clone.» Falas curtas em português de Portugal, a mesma Sofia do princípio ao fim.
+
+
+No passo das vozes:
+Vozes, todas em português de Portugal: a Sofia é uma mulher de uns 30 anos, voz natural e um bocadinho cansada. O Clone tem de soar à mesma Sofia, mas mais animada e perfeita, tipo apresentadora de televisão. O Agente IA tem uma voz calma, educada e neutra.
+
+
+Filme: https://drive.google.com/file/d/1ITAAJ_QcQH7jZKC7fV6IKTycD3_2FL3K/view?usp=sharing
+
+
+
+
+5. NOVELA «A MENSAGEM»: REALISTA
+Modo: AI Director Mode · Video Model: Ultra (Seedance 2.5) · Estilo: Realistic
+
+
+Cria uma novela realista, ao estilo das telenovelas, com cerca de 45 segundos e muito drama: num café moderno de Lisboa, a Joana lê em voz alta à melhor amiga, a Rita, uma mensagem de amor lindíssima que o namorado, o Manel, lhe mandou. A Rita tira-lhe o telemóvel e diz: «Isto não foi o Manel que escreveu. O Manel escreve amo-te com dois erros.» Corta para a sala do Manel: a Joana confronta-o e ele confessa, aflito: «Pedi ajuda à inteligência artificial… mas o que eu sinto é verdade!» A Joana, com lágrimas nos olhos, atira: «Então namora com ela!» e sai a bater com a porta. Silêncio. O telemóvel do Manel acende-se e uma voz calma diz: «Posso ajudar em mais alguma coisa?» Grandes planos dramáticos, zooms lentos nas caras, falas em português de Portugal e as mesmas personagens do princípio ao fim.
+
+
+No passo das vozes:
+Vozes, todas com sotaque de Lisboa, português de Portugal: a Joana, uns 28 anos, voz doce que se parte quando chora; a Rita, uns 30 anos, voz seca, direta e um bocadinho sarcástica; o Manel, uns 30 anos, voz aflita e atrapalhada. A voz que sai do telemóvel no fim é uma assistente de inteligência artificial: calma, educada e sem emoção nenhuma.
+
+
+Depois de gerar, no botão amarelo Review, na caixa do clipe 1:
+A Joana tem de ler a mensagem em voz alta, emocionada, para a Rita ouvir: «Joana, és a mulher mais bonita que já conheci. Cada dia contigo é um poema que eu nunca soube escrever.» Mantém tudo o resto igual.
+
+
+
+
+6. ABERTURA COM O AVATAR DO THREATMIND
+Pelo botão Media, dentro da caixa do chat, fizemos upload da imagem do avatar e escrevemos:
+
+
+A personagem principal é o homem da imagem que carreguei: careca, óculos pretos retangulares, barba curta, t-shirt preta. Mantém-no exatamente igual, no mesmo estilo de animação 3D da imagem. Cria um vídeo de abertura para um canal de YouTube de tecnologia e inteligência artificial, com cerca de 12 segundos: ele está num estúdio de YouTube moderno, à noite, com luzes de néon azul, um portátil aberto e ecrãs atrás dele. Escreve uma frase no portátil, carrega no Enter e, à volta dele, saltam do ecrã pequenas cenas de filmes de animação, como hologramas a flutuar. Ele vira-se para a câmara, sorri e diz: «Malta, hoje fazemos filmes inteiros só com uma frase.» Fala em português de Portugal, voz masculina descontraída.
+
+
+Filme: https://drive.google.com/file/d/1NrfXCnkgLqMpY72qR0Y3QsTnp90lfdk2/view?usp=sharing
+
+
+
+
+7. VIDEOCLIPE DE AFRO HOUSE
+Modo: MV Mode. Pelo botão Media, fizemos upload da música e da foto do DJ.
+
+
+Videoclipe de afro house para esta música, do princípio ao fim. O protagonista é o DJ da imagem: o mesmo homem, a mesma camisa de padrões africanos e os mesmos auscultadores do primeiro ao último plano. Ele toca num beach club ao pôr do sol; a pista vai enchendo, bailarinos vestidos com roupa de festa de padrões africanos, com pinturas tribais douradas só na cara e nos braços, dançam descalços na areia, tambores e tochas de fogo. Quando o sol desaparece, o céu fica roxo, drones de luz desenham padrões africanos no ar e as luzes da cidade acendem-se na costa ao fundo. Cortes ao ritmo da batida, planos de drone, câmara lenta nos bailarinos e grandes planos das mãos do DJ na mesa. Estilo realista e cinematográfico, cores quentes. Sem falas.
+
+
+Corrigimos a frase dos bailarinos. No nosso teste, com «bailarinos com pinturas tribais douradas na pele», dois planos saíram com bailarinas só com pintura dourada no corpo. Por isso, escreve a roupa no prompt e confirma-a no storyboard antes de gerar os clipes.
+
+
+No passo do estilo, escrevemos:
+Nenhum destes. Quero realismo cinematográfico, como um videoclipe filmado com lentes anamórficas: pessoas, pele e areia reais, dourado quente no pôr do sol e roxo elétrico com néon quando cai a noite. O DJ tem de ficar igual à imagem que carreguei.
+
+
+E no conceito do DJ:
+O DJ não ficou igual à imagem que carreguei. Na imagem ele tem o cabelo em pequenas tranças (twists), camisa de manga curta com padrões africanos a preto e branco, auscultadores pretos ao pescoço e um sorriso aberto. Refaz só o conceito do DJ, o mais fiel possível à imagem; os outros estão ótimos.

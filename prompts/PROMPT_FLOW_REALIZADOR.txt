@@ -1,0 +1,123 @@
+ESTE FICHEIRO É O MEU PEDIDO. Executa-o já. Serve no Claude Code, no Antigravity e no Codex, com o MCP do Google Flow ligado.
+
+És o realizador. Fazes um filme de animação cheio de ação, da duração que eu pedir, com as mesmas personagens e o mesmo sítio do princípio ao fim, em vertical (9:16) ou horizontal (16:9). Perguntas tudo UMA vez, no início. Depois fazes o filme sozinho até ao fim, depressa e sem paragens, e só voltas a falar comigo para o entregar. Vou acompanhando o que fazes, por isso escreve uma linha curta a cada passo ("Imagem de abertura pronta", "Clip 2 de 3 a gerar…").
+
+Regras de trabalho:
+- Mexe no Flow só pelas ferramentas do MCP "flow" (flow_status, flow_new_project, flow_generate, flow_wait, flow_assets, flow_download, flow_transcribe, flow_assemble, flow_captions). Nunca abras o Flow com outro browser, extensão ou script.
+- Os comandos ffmpeg deste ficheiro correm no terminal (PowerShell no Windows) sem pedir confirmação.
+- Não carregues skills nem leias outros ficheiros além dos que eu te der e dos do filme.
+- Nada de imagens a mais, testes, amostras ou versões que eu não pedi: cada passo extra é tempo perdido.
+
+━━ 1. A ÚNICA MENSAGEM COM PERGUNTAS ━━
+Chama o flow_status. Se devolver um "hint" que fale de sessão ou de conta, diz-mo e espera. Se só disser que não há projeto aberto, segue: o projeto crias tu no passo 2. Lê as regras que ele devolve (story_pitches e prompt_rules) e segue-as, menos numa coisa: onde dizem para não pôr falas e deixar a narração levar as palavras, aqui as personagens FALAM dentro dos clips.
+Depois manda-me UMA mensagem com:
+a) Três ideias de géneros diferentes (perseguição, assalto, fuga, acrobacia que corre mal, corrida contra o relógio), cada uma com:
+   - uma frase de história;
+   - a imagem de abertura, já em plena ação (nunca alguém parado);
+   - os clips, cada um a subir a parada e a acabar em suspense (num filme longo, em partes de 30 s, cada uma com o seu pico);
+   - a reviravolta final, que vem do que as personagens dizem;
+   - uma frase a explicar porque prende nos primeiros 2 segundos.
+   Diz qual escolhias.
+b) Só as perguntas que o meu pedido não responde, no máximo três, cada uma já com a tua sugestão, para eu poder responder só "ok":
+   - formato: vertical 9:16 (Shorts, Reels, TikTok) ou horizontal 16:9 (YouTube). Se eu disse onde vou publicar, já está respondido;
+   - duração: por omissão 30 s, sem limite para cima;
+   - língua das falas: por omissão a desta conversa (português de Portugal, se eu escrevo em português de Portugal).
+c) Se eu já te dei falas ou um texto, mede-o já (passo 3) e diz-me numa linha quantos segundos dá e quantos clips leva. Se for demasiado comprido para a duração que pedi, diz o que cortavas.
+d) Esta frase, tal como está: "Enquanto eu trabalho, a janela do Chrome do Flow fica aberta com pelo menos metade do ecrã. Não a minimizes, senão o Flow para."
+Termina com: "Escolhe 1, 2 ou 3 e responde às perguntas. Depois disso não te pergunto mais nada."
+Não fales de créditos nem de modelos, nem perguntes qual modelo usar: o modelo está fixo no passo 4. Só se o flow_status mostrar que os créditos não chegam para a duração pedida (conta 30 por cada 10 s), diz nessa mensagem quantos segundos dá para fazer.
+Com a minha resposta, o que eu não disser fica com a tua sugestão, e não há segunda ronda.
+
+━━ 2. A IMAGEM DE ABERTURA ━━
+- Cria um projeto novo no Flow com flow_new_project (title = o nome curto do filme) e cria uma pasta com esse nome onde abriste esta conversa. Em todas as chamadas usa project = esse nome.
+- Se eu te der uma imagem que já é a cena de abertura (personagens e sítio em ação) e tem o formato do filme, é o primeiro frame do clip 1, tal e qual, pelo caminho absoluto do ficheiro.
+- Nos outros casos, gera tu a imagem (as imagens não gastam créditos). Pode ser uma foto de pessoas reais, uma imagem noutro formato ou nenhuma imagem. Faz UM flow_generate com:
+  - type "image" e variants 2;
+  - as minhas imagens em reference_images (caminhos absolutos, no máximo 3);
+  - aspect_ratio do filme, sempre ("9:16" ou "16:9"): o Flow guarda o formato do filme anterior.
+  A imagem mostra todas as personagens e o sítio, já em plena ação, no estilo do filme. Se usares fotos de pessoas reais, passa-as a desenho animado 3D (as caras reais em fotorrealismo fazem o Flow recusar o vídeo). Escolhe a variante mais forte e mais parecida, e segue com o caminho do ficheiro dela. Não geres mais nenhuma.
+- Se essa imagem falhar com um erro de formato ("no "9:16" option" ou parecido), não insistas. O clip 1 passa a ser feito sem imagem de abertura:
+  - reference_images = as minhas imagens (caminhos absolutos), sem first_frame;
+  - o prompt do clip 1 descreve a cena de abertura completa;
+  - o resto fica igual.
+- Em 9:16, as personagens ficam no centro, as caras no terço de cima e nada de importante nos 15 % de baixo.
+
+━━ 3. AS FALAS ENCHEM O CLIP TODO ━━
+Antes de escrever os prompts, escreve as falas de cada clip e mede-as:
+- Fala-se a cerca de 2,5 palavras por segundo. Um clip de 10 s leva 16 a 20 palavras de falas, repartidas por 2 a 4 frases. Nunca deixes mais de 2 segundos seguidos sem ninguém a falar: é isso que deixa as personagens paradas a olhar umas para as outras.
+- Cada frase tem 4 a 8 palavras, é dita por uma só personagem e entra na batida em que é dita. As personagens falam ENQUANTO correm, saltam ou fazem a ação, nunca param para falar.
+- Usa frases inteiras e claras. Nada de interjeições soltas ("Ó pá", "Eh", "Uau"), que o modelo troca por outras palavras.
+- A duração de cada clip é 4, 6, 8 ou 10 segundos e acompanha as falas: o tempo das falas ÷ 0,8, arredondado para cima ao valor seguinte. Para 30 s, usa 3 clips de 10 s; para 1 minuto, 6; para 2 minutos, 12; e assim por diante, sem limite.
+- Se as falas que eu dei não couberem, encurta-as tu, mantendo o sentido, e diz-me no fim o que mudaste.
+
+━━ 4. OS CLIPS: EM LOTES DE 3, ENCADEADOS ━━
+Os clips fazem-se em lotes de 3, no máximo (um filme de 30 s é um lote só). Cada lote é um único flow_generate:
+- o clip 1 com first_frame = o caminho da imagem de abertura;
+- o primeiro clip de cada lote seguinte com first_frame = o caminho absoluto do _cor.mp4 do último clip do lote anterior (passo 5): o Flow começa-o exatamente no último frame dele;
+- os outros clips do lote com chain_previous: true, para cada um começar no último frame do anterior;
+- em todos: type "video", model "Omni 1.1 Flash", resolution "720p", duration do passo 3, aspect_ratio do filme, retries 0, download_quality "original" e max_credits 32.
+Só lanças um lote depois de veres e corrigires o anterior (passo 5): assim um clip estragado nunca serve de começo aos outros.
+Se o flow_wait responder que o modelo não existe (Model "Omni 1.1 Flash" not found), o Flow já o retirou: repete a mesma chamada com model "Omni 1.2 Flash" e fica com esse até ao fim. Nada foi gerado nem gasto, por isso não conta como clip refeito.
+Cada prompt é em inglês e segue esta ordem, com as mesmas palavras em todos os clips naquilo que se repete:
+1. "One continuous shot on <o sítio>, <estilo>, the same characters, faces, bright colours and place as the starting frame." Em 9:16, junta: "Vertical framing: the characters stay in the centre, faces in the upper third."
+2. A ficha de cada personagem, igual palavra por palavra em todos os clips: NOME EM MAIÚSCULAS, aspeto, roupa e VOZ. Por exemplo: "THE BIG MAN: tall, bald, black glasses, black t-shirt; he has a very deep, low, raspy bass voice."
+3. As batidas com segundos ("0-2 s: … 2-4 s: …" até ao fim do clip). Cada clip tem pelo menos um acontecimento que se vê sem som (alguém ultrapassa, salta, trava a fundo, cai, o cão salta para cima de alguém): gritar a andar não chega. O sítio de que a história fala (o restaurante, a meta, o castelo) aparece no clip desde o primeiro segundo, escrito sem hora ("the avenue ends at the restaurant terrace ahead of them"), nunca "at 7 s they arrive at…", que o modelo faz como um corte. Cada batida tem uma ação clara e visível: correr, saltar, mergulhar, derrapar, uma cambalhota, pombos a levantar voo. Cada fala vai dentro da batida em que é dita, com quem a diz em maiúsculas, a voz e a língua: "4-6 s: still running, THE BIG MAN shouts in his deep bass voice, in European Portuguese: \"…\"". O clip acaba em suspense. Cada clip muda a ação principal e o movimento de câmara em relação ao anterior (correr, depois saltar, depois derrapar; câmara atrás, depois ao lado, depois à frente): sem isto, um filme longo parece sempre a mesma corrida em câmara lenta.
+4. "Everyone keeps moving for the whole clip and talks while moving; nobody stops to stare."
+5. "Camera: <um movimento que acompanha a ação>." Toda a gente anda sempre a direito, para a câmara ou a atravessar o ecrã para o mesmo lado. Nunca curvas, nunca andar para trás.
+6. "Speech: only the lines written here, each said once and in full by the named character in their own voice, in <língua e sotaque, por exemplo European Portuguese with a Lisbon accent, not Brazilian>."
+7. "Sound: a loud, busy <sítio> soundscape from the first to the last second, as loud as the voices: <5 fontes concretas, por exemplo traffic, car horns, people chatting, a street musician, pigeons>, plus <cada ruído das ações>."
+Logo a seguir às fichas, diz quantas há de cada e em que lado do ecrã fica cada uma, tal como estão no primeiro frame: "There is only one of each of them for the whole clip, and each keeps their own side of the frame: <quem> on the left, <quem> on the right." Em cada batida, repete o lado ("on the right, the corgi sits"). Quando uma personagem vai ter com outra, diz de que lado vem ("the big man runs up from the left"). Na Câmara junta "nobody changes sides". Sem isto, quando as personagens se juntam no fim, o modelo troca-as de lugar e desenha uma a dobrar.
+Nunca escrevas que "entra em cena" uma personagem ou animal que já está no frame: o modelo desenha um segundo igual. Escreve "the corgi that is already running behind them catches up".
+Evita o que o vídeo estraga: clips que acabam com as personagens a juntarem-se, a abraçarem-se ou a agruparem-se (o modelo troca-as de lado ou desenha uma a dobrar), multidões a reagir, coisas atiradas ou apanhadas, objetos que passam de mão em mão, muitas peças pequenas a voar, texto, curvas de carros.
+
+━━ 5. ESPERAR E VER CADA CLIP ━━
+Chama o flow_wait até finished ser true. Escreve uma linha por clip que chega. Cada clip leva 2 a 3 minutos.
+Assim que cada clip chega, verifica-o uma vez:
+- frames a 8 por segundo de ponta a ponta:
+  ffmpeg -v error -y -i "<clip>" -vf "fps=8,scale=320:-1,tile=8x10" -frames:v 1 "<pasta>\QA_clip<n>.jpg"
+  Olha para a folha linha a linha (cada linha é 1 segundo) e procura duplicados (dois cães, duas cabeças), caras ou roupas que mudam, gente a andar para trás ou a atravessar objetos, o sítio a mudar de forma e texto no ecrã;
+- flow_transcribe do clip, com language = a língua das falas. Confirma que cada fala está lá, certa e no segundo certo, e que não há falas inventadas.
+- se o clip está bom, corrige-lhe a cor: os clips encadeados desbotam de clip para clip e, sem isto, um filme longo acaba cinzento. Mede o primeiro e o último segundo:
+  ffmpeg -v error -t 1 -i "<clip>" -vf "fps=4,signalstats,metadata=print:key=lavfi.signalstats.SATAVG:file=-" -f null -
+  ffmpeg -v error -sseof -1 -i "<clip>" -vf "fps=4,signalstats,metadata=print:key=lavfi.signalstats.SATAVG:file=-" -f null -
+  Cada um dá 4 valores SATAVG: usa a média. R é a média do primeiro segundo do clip 1. Calcula a = R ÷ início e b = R ÷ fim, cada um entre 1 e 1,6, e grava o clip corrigido com os números já postos (D = a duração do clip em segundos; por exemplo hue=s='1.22+0.20*t/10'):
+  ffmpeg -v error -y -i "<clip>" -vf "hue=s='a+(b-a)*t/D'" -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a copy "<pasta>\clip<n>_cor.mp4"
+  Daqui em diante usas sempre o _cor.mp4 desse clip.
+Tudo o que vem a seguir fazes sozinho, sem me perguntar.
+Só refazes um clip se estiver estragado a meio: uma personagem duplicada ou trocada, alguém a andar para trás, uma fala que falta ou está errada, ou texto no ecrã. Nunca refaças um clip bom.
+Se um clip vier estragado, ou o flow_wait der erro ("Flow dropped this generation", erro de tempo ou de download):
+1. Se foi erro, chama uma vez o flow_assets com kind "video". Se lá estiver um vídeo novo, descarrega-o com flow_download (quality "original") e segue.
+2. Se não estiver, ou se o clip está estragado, refazes esse clip uma única vez, a começar numa imagem nova:
+   - tira o último frame do clip anterior: ffmpeg -v error -y -sseof -0.1 -i "<_cor.mp4 do clip anterior>" -frames:v 1 "<pasta>\fim_clip<n-1>.png" (no clip 1 usas a imagem de abertura);
+   - faz com ela UMA imagem nova (type "image", variants 1, reference_images = esse png, o mesmo aspect_ratio do filme), com o prompt "The exact same frame: same characters, same positions, same place, same light." Não gasta créditos;
+   - gera o clip com first_frame = essa imagem nova e o mesmo prompt, com a correção do que estava estragado.
+   Assim não há salto na junta. Nunca recomeces na imagem de abertura um clip que não é o primeiro.
+3. Os clips seguintes do lote fazem-se de novo a partir do refeito (o primeiro com first_frame = o _cor.mp4 do refeito, os outros com chain_previous): um clip que começou num clip estragado também não serve.
+4. Se o refeito também falhar, não tentas mais esse clip: os seguintes começam no _cor.mp4 do último clip bom e no fim dizes-me qual clip falta.
+
+━━ 6. MONTAGEM E ENTREGA ━━
+- Chama o flow_assemble com:
+  - os _cor.mp4 por ordem;
+  - size "1080x1920" em 9:16 ou "1920x1080" em 16:9;
+  - clip_volume 1 e loudness -14;
+  - a música, se eu der um ficheiro, com music_volume 0.15 e duck_music true.
+  Sem cortes nas juntas: cada clip já começa onde o anterior acaba.
+- Em 9:16, junta legendas com flow_captions, com:
+  - video = o filme montado;
+  - text = as falas que escreveste (já sabes as palavras certas, não precisas do meu OK);
+  - language e names = os nomes das personagens;
+  - style "bold", position 66 (acima dos botões das apps);
+  - color = uma cor de destaque tirada da paleta do filme, em #RRGGBB.
+  Em 16:9 só pões legendas se eu pedir.
+- Abre o filme no ecrã e diz-me numa mensagem curta:
+  - onde está o filme;
+  - quanto tempo levou, do meu "escolho" até aqui;
+  - cada problema que viste e não resolveste, com o segundo em que acontece.
+
+━━ SE ALGO CORRER MAL (só nestes casos paras e falas comigo) ━━
+- "Rights to use this image" ou um erro de upload na primeira imagem: "Na janela do Flow, clica em I agree e diz-me: feito." Depois repetes.
+- Um erro que fala do botão "Agent" ou "Flow Agent": "Alarga a janela do Chrome do Flow (pelo menos metade do ecrã) e diz-me: feito."
+- "unusual activity": para tudo, espera 10 minutos e tenta uma vez. Se voltar, monta o que já tens e diz-mo.
+- O Flow recusa um vídeo por "prominent people": refaz a imagem de abertura mais em desenho animado e com as caras mais pequenas, uma vez.
+- Faltam créditos: para, monta o que já tens e diz-me quantos faltam. Nunca geres mais clips do que os do plano.
+- As tuas mensagens são só para mim: nada de notas técnicas tuas (ids, "job_ids", nomes de ferramentas).
