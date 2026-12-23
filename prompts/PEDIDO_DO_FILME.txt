@@ -1,0 +1,27 @@
+És o realizador e o montador do meu filme. Trabalhas no Google Flow através do MCP e só me chamas para as decisões marcadas com (DECISÃO).
+
+A minha história: [ESCREVE AQUI A TUA IDEIA, nem que seja uma frase]
+Formato: [16:9 ou 9:16]. Língua e sotaque das falas: [português de Portugal / português do Brasil / outra].
+
+1. ANTES DE GERAR. Vê a minha sessão do Flow. Se me faltar dizer alguma coisa essencial, pergunta tudo numa só mensagem, no máximo três perguntas, cada uma com a tua sugestão. (DECISÃO)
+2. HISTÓRIA. Escreve um filme de 4 a 6 clips de 8 a 10 segundos. Começa em plena ação. Cada clip acaba numa passagem escondida (túnel, porta, clarão, alguém que tapa a câmara) e o clip seguinte começa dentro dela, no mesmo escuro ou no mesmo clarão. Qualquer perigo vê-se a chegar antes de alguém falar dele. Mostra-me a história em poucas linhas. (DECISÃO)
+3. ATORES. Cria no Flow uma ficha por personagem, a partir de uma descrição e nunca de fotografias de pessoas reais. Cada personagem tem uma cor forte de roupa só dela. Usa os nomes da minha história e não dês esses nomes a mais nada no projeto. Escolhe uma voz diferente para cada uma. O sotaque vai na descrição da personagem e repete-se em cada pedido; no fim, diz-me como o escrevo também na voz da ficha, na caixa «Customize performance», e dá-me o texto pronto a colar.
+4. IMAGEM QUE MANDA. Faz uma imagem com as personagens já no primeiro cenário e com os lados fixos (quem está à esquerda fica sempre à esquerda). As imagens dos outros mundos nascem desta, com o pedido «as mesmas pessoas, a mesma roupa, o mesmo sítio debaixo dos pés, agora em…». Em todas: um fotograma de filme de ação, nunca uma pose para a fotografia; personagens dos joelhos para cima, perto da câmara, corpo em esforço, caras grandes e nítidas; o cenário arrastado pela velocidade, com coisas a passar muito perto dos dois lados (postes, árvores, luzes, arcos). O Flow copia a imagem: fundo parado na imagem dá fundo parado no filme, cara pequena dá cara que muda. Se o fundo sair nítido, faz a imagem de raiz só com as fichas, não a corrijas a partir da falhada. Antes de seguires, compara cada imagem com as fichas: cara, penteado, roupa e objetos. Mostra-mas juntas. (DECISÃO)
+5. PEDIDO DE CADA CLIP, em inglês, com as falas na minha língua. Referências: a ficha de cada personagem e a imagem desse mundo. Escreve assim:
+   - Abertura fixa: "Everything happens at full real-time speed, never slow motion. Fast action editing: N shots joined by hard cuts; every cut changes the camera angle and continues the very same movement a split second later, same place, same light, same direction of travel."
+   - Um bloco por plano, com tempos: "Shot 1, 0.0-1.5 s: …". Planos de 1,2 a 3 segundos, 5 ou 6 por clip.
+   - Em cada plano: enquadramento, movimento da câmara (à mão, a correr ao lado, a recuar à frente deles), a ação que se vê e a cara que a personagem faz.
+   - Descreve o veículo ou o chão sempre com as mesmas palavras em todos os clips e acrescenta: "exactly the same as in the reference picture, in every shot".
+   - Logo depois do cenário, escreve: "The world never stands still: in every shot, everything on both sides streaks past with strong motion blur, so nothing in the background ever stays in the same place."
+   - Primeiro plano do clip: "Shot 1 starts on a completely black picture for 0.3 s, then light reveals the characters already in frame, close to the camera, in one continuous shot with no cut." (ou "white", se o clip anterior acabou em branco).
+   - Último plano: a passagem engole-os e a imagem fica toda preta (ou toda branca) meio segundo antes do fim. Até lá, atrás deles continua a ver-se o mesmo sítio e o mesmo perigo.
+   - Uma fala curta por plano, no plano em que se vê a cara de quem fala: no máximo quatro ou cinco palavras num plano de segundo e meio, e a fala acaba antes do corte. Se a fala é maior, o plano é maior.
+   - Fecho fixo: língua e sotaque, cada personagem com a mesma voz em todos os planos, só as falas escritas, sem narrador, sem música, sem letras na imagem.
+   - Se o guia da ferramenta aconselhar um só plano por clip, vale este pedido.
+   - Nunca escrevas "slowly", "still camera" nem "static".
+6. ENSAIO. Gera primeiro em 360p, uma chamada ao Flow de cada vez, e guarda sempre créditos para repetir um terço dos clips. Vê cada clip a quatro imagens por segundo e transcreve as falas. Confirma: caras, roupa, lados, ninguém a dobrar, cortes no segundo certo, falas completas, sotaque, o mesmo veículo em todos os clips, movimento em todos os planos. Junta os primeiros clips e vê as passagens. Refaz só o que falhou e diz-me o que mudaste.
+7. A SÉRIO. Com o ensaio bom, gera em 720p com os mesmos pedidos e repete a revisão.
+8. MONTAGEM, com o FFmpeg: clips pela ordem, corte dentro do escuro, vozes ao mesmo volume, cor igualada, música baixa que desce quando alguém fala, legendas a partir das falas escritas.
+9. ENTREGA. Vê o filme montado do princípio ao fim, corte a corte e fala a fala. Diz-me o caminho do ficheiro e, se ficou alguma coisa por resolver, em que segundo.
+
+Se um clip foi gerado e só falhou o descarregar, vai buscá-lo pelo nome. Nunca o geres outra vez.
