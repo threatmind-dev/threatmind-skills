@@ -1,0 +1,49 @@
+À MÃO NO GOOGLE VIDS (copiar e colar na caixa do AI Video)
+
+A. A PRIMEIRA CENA
+Vídeo realista, com luz de fim de tarde e cores vivas. Uma estafeta de vinte e poucos anos, com o cabelo ruivo numa trança comprida, sardas, casaco azul-turquesa, calças pretas e botas brancas, está no terraço de uma pizaria, no topo de um prédio, com uma cidade moderna ao fundo. Põe às costas uma mochila a jato prateada, pega numa caixa de pizza, olha para a câmara e diz, em português de Portugal: «Chego aí num minuto!». Depois descola a grande velocidade e a câmara segue-a pelo ar.
+
+B. A SEGUNDA CENA, COM A MESMA PESSOA (no clip que já tens, carrega em Extend e cola isto)
+Corta para a varanda de um prédio alto, à mesma hora, com a mesma luz. A mesma estafeta ruiva, com o mesmo casaco azul-turquesa, aterra a sorrir em frente a um rapaz de camisola amarela, entrega-lhe a caixa de pizza e diz, em português de Portugal: «Ainda está quente!». Ele abre a caixa, sai vapor, e os dois riem-se.
+
+FRASES PARA O ANTIGRAVITY (copiar e colar, uma de cada vez)
+
+1. LIGAR O GOOGLE VIDS AO ANTIGRAVITY
+Set up Vids MCP from https://github.com/threatmind-dev/vids-mcp for me. Install anything it needs that I don't have (Node.js 20 or newer, Google Chrome and FFmpeg), put it in my home folder, build it, and connect it to yourself as an MCP server named "vids", for every folder. Then tell me to restart you.
+
+2. CONFIRMAR QUE ESTÁ LIGADO
+Usa o vids_status e diz-me numa linha se a minha sessão do Google Vids está iniciada. Não geres nada.
+(Diz que o Vids está noutro idioma e tu já o tens em inglês? Vai à janela do Chrome, fecha no Cancel qualquer aviso que esteja aberto por cima do Vids e pede outra vez.)
+
+3. A HISTÓRIA
+Vamos fazer um filme de um minuto no Google Vids, em quatro cenas de 15 segundos, com as mesmas personagens a falar português. A minha ideia: [A TUA IDEIA NUMA FRASE]. Escreve a história em quatro cenas, cada uma maior do que a anterior, com duas falas curtas em cada cena, só com palavras simples. Mostra-ma aqui e não geres nada ainda.
+
+4. A FICHA DO FILME
+Gosto. Agora escreve a ficha do filme, em inglês, com menos de 1700 caracteres: o estilo (realista, cinema, cores ricas, muito movimento), cada personagem com a idade escrita por palavras, a cara, o cabelo e a cor de cada peça de roupa, o sítio com as coisas que lá estão, e as vozes em português de Portugal, uma pessoa a falar de cada vez. Guarda-a em ficha.txt na pasta do projeto. Esta ficha vai igual em todas as cenas.
+
+5. A PRIMEIRA CENA
+Cria um vídeo novo no Google Vids com o nome do filme e gera a cena 1: modo create, 15 segundos, 720p, horizontal. O pedido é a ficha inteira mais quatro planos com cortes entre eles. O primeiro plano mostra as personagens lado a lado, de frente, com boa luz. O resto da cena tem de ter ação, à velocidade real. Guarda o clip na pasta como cena1.mp4, vê-o do princípio ao fim e diz-me se está bom.
+
+6. A IMAGEM DAS PERSONAGENS
+Tira da cena 1 uma imagem das personagens, nítida, de frente e com a roupa toda à vista, e guarda-a como personagens.jpg.
+
+7. AS OUTRAS CENAS
+Gera a cena 2 da mesma maneira: a ficha igual, quatro planos novos e a personagens.jpg como ingrediente. Diz no pedido que são exatamente as pessoas da imagem. Vê a cena e, se estiver boa, faz a cena 3 e a cena 4 da mesma forma.
+
+8. JUNTAR TUDO
+Junta as quatro cenas num vídeo só com o ffmpeg: corta o que estiver parado no início e no fim de cada cena, nunca a meio de uma fala, e põe o som de todas ao mesmo nível.
+
+9. MUDAR UMA CENA
+Muda só a cena [NÚMERO]: [O QUE QUERES DIFERENTE]. Usa a mesma ficha e a mesma personagens.jpg, e monta o filme outra vez.
+
+━━ INSTALAR À MÃO (só para quem não quiser usar a frase 1) ━━
+1. Node.js, versão LTS: https://nodejs.org
+2. FFmpeg, no terminal do Windows:
+winget install ffmpeg
+(Se perguntar pelos termos, escreve Y e carrega em Enter. No fim, fecha o terminal e abre outro.)
+3. Vids MCP: https://github.com/threatmind-dev/vids-mcp, botão Code, Download ZIP. Descompacta, abre a pasta no terminal e corre:
+npm install
+npm run build
+4. No ficheiro mcp_config.json, na pasta .gemini\config do teu utilizador (muda o caminho para o da tua pasta):
+{ "mcpServers": { "vids": { "command": "node", "args": ["C:/Users/O_TEU_NOME/vids-mcp/dist/index.js"] } } }
+Fecha o Antigravity e abre-o outra vez.
