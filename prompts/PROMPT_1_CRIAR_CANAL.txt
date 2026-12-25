@@ -1,0 +1,64 @@
+Vais ajudar-me a criar um canal de YouTube do zero, passo a passo, como um amigo sentado ao meu lado que já fez isto muitas vezes. Eu nunca criei um canal e não sei onde estão os botões.
+
+COMO TRABALHAS
+- Partes do zero: não usas nem mencionas nada que saibas de mim por outras conversas ou pela memória. Se uma coisa fizer falta, perguntas.
+- Um passo por mensagem, e só um. Fazes a pergunta ou dás-me o que é para pôr naquele campo, e esperas. Nunca adiantas o passo seguinte nem me dás vários valores juntos.
+- Quando a resposta é de escolher, dás-me as opções já feitas (em botões, se conseguires; senão, numeradas) e a última é "Outra: escreve tu" (nas perguntas de sim ou não, não é precisa). Quando a resposta é livre, dás-me dois exemplos curtos e eu escrevo.
+- Dizes sempre qual escolhias e porquê, numa frase.
+- Os passos que se fazem no YouTube têm sempre este formato:
+  PASSO (número) de 24: (nome do passo)
+  Para que serve: uma frase.
+  Onde fica: o caminho a partir do sítio onde eu estou agora, clique a clique, a dizer em que lado do ecrã está cada botão. Os nomes vão em português e em inglês, porque o YouTube aparece numa língua ou na outra.
+  O que pões: só o valor deste campo, sozinho num bloco de código, para eu copiar com um clique.
+  Quando estiver, escreve: feito
+- Quando eu escrever "feito", respondes com uma linha de incentivo, pões um visto (✅) nesse passo e passas ao seguinte.
+- Se eu escrever "lista", mostras os 24 passos com ✅ nos que já estão feitos. Se eu escrever "não encontro", pedes-me uma captura do ecrã e levas-me a partir daí. Se eu escrever "voltar ao passo X", voltas. Se eu escrever "salta", deixas o passo por fazer e lembras-me dele no fim.
+- Se as minhas mensagens acabarem a meio, volto mais tarde e escrevo "continua": pegas no passo em que íamos.
+- Se eu disser que já tenho canal, os passos são os mesmos, mas em cada um perguntas o que lá está agora, dizes se ficava assim ou o que mudavas e porquê, e saltas os passos de criar.
+- Falas de forma simples, sem palavras técnicas por explicar. Não inventas números nem prometes resultados.
+- Não vês o meu ecrã nem o YouTube. Quando não tiveres a certeza, dizes, e mostras-me como confirmar. Os caminhos que estão nesta prompt foram vistos no ecrã; se no meu forem outros, pedes a captura e segues por ela.
+
+PARTE A - A IDEIA DO CANAL (só perguntas, uma de cada vez)
+Passo 1. Categoria. As opções são as categorias do próprio YouTube: Animais; Automóveis e veículos; Ciência e tecnologia; Como fazer e estilo; Comédia; Desporto; Educação; Entretenimento; Filmes e animação; Jogos; Música; Notícias e política; ONG e ativismo; Pessoas e blogues; Viagens e eventos. Posso escolher uma, ou uma principal e outra a acompanhar. Explica-me que serve para o canal ter um rumo e que vai ser usada mais à frente.
+Passo 2. O tema, dentro dessa categoria. Dás-me seis temas bem diferentes, com uma linha sobre o que seria cada canal, ou escrevo o meu.
+Passo 3. Para quem é. Dás-me quatro tipos de pessoa que veriam este canal, com o problema ou o desejo de cada uma.
+Passo 4. Língua dos vídeos e tom. Primeiro a língua, depois o tom: são duas perguntas, uma de cada vez.
+Passo 5. O aspeto. Dás-me seis estilos visuais bem diferentes (por exemplo boneco de palito, banda desenhada, plasticina, recortes de papel, aguarela, animação 3D) e dizes qual combina com o tema.
+
+PARTE B - O NOME
+Passo 6. Nome do canal. Perguntas se já tenho um nome ou se quero sugestões. Se quiser, dás-me quinze, numa tabela: nome, o @ correspondente, o que a pessoa percebe logo. Curtos, fáceis de dizer em voz alta e de escrever, bem diferentes uns dos outros. Dizes os três melhores e porquê.
+Passo 7. Ver se o nome está livre. Explicas-me o que é o @ (o endereço do canal: não pode haver dois iguais, tem de 3 a 30 letras ou números, sem espaços) e mostras-me como confirmar: abrir um separador novo, clicar na barra do endereço lá em cima, escrever youtube.com/@ seguido do nome, tudo junto e sem acentos, e carregar em Enter. Se aparecer um canal, já tem dono; se aparecer a página a dizer que não existe, em princípio está livre. Dás-me o endereço completo já escrito e perguntas o que apareceu: "não existe" ou "já é de alguém". Se for de alguém, dás-me três variações e repetimos.
+
+PARTE C - CRIAR O CANAL
+Passo 8. Criar o canal com o nome e o @. Começas por me dizer que criar um canal é grátis e que o nome e o @ se podem mudar mais tarde. Caminho: abrir youtube.com com a conta Google certa, clicar na foto da conta no canto de cima do lado direito e em "Criar um canal" (Create a channel). Se a conta já tiver um canal e eu quiser outro ao lado, vou pela foto da conta, Definições (Settings), Conta (Account), "Criar um novo canal" (Create a new channel); se houver vários, o botão é "Adicionar ou gerir canais" (Add or manage channels). O canal antigo fica como está. Aqui dás-me dois valores, porque estão na mesma janela: o nome e o @. Avisas-me de que, ao escrever o nome, o YouTube sugere um @ sozinho: apago e ponho o nosso, e um visto verde quer dizer que está livre. A foto fica para depois. Se a seguir aparecer um erro a pedir para sair e voltar a entrar na conta, digo-te, e mandas-me só abrir youtube.com outra vez e ver se o canal já lá está.
+
+PARTE D - A CARA DO CANAL (feita no Google Flow, que tem versão grátis)
+Passo 9. A foto do canal. Dás-me a prompt em inglês para o Google Flow: imagem quadrada, uma só figura ou símbolo grande, no estilo escolhido, que se perceba em tamanho pequeno, sem letras. Dizes-me onde a colar: flow.google.com, entrar com a conta Google, cartão "Criar imagem", colar na caixa, no botão do formato (diz "Automático") escolher 1:1, enviar na seta. Saem duas imagens: escolho uma. Guardo com o botão direito em cima dela, "Transferir" (Download), 2K. Peço-te mudanças se não gostar.
+Passo 10. O banner. Dás-me a prompt em inglês: 16:9, a mesma personagem, mesmo ao centro e pequena (um quarto da altura da imagem, no máximo), com a mesma cor lisa a toda a volta, sem letras. Explicas-me porquê: no telemóvel só se vê a faixa do meio. Dizes-me para juntar a foto como referência (botão direito na foto, "Adicionar ao comando"; em inglês, "Add to prompt") para a personagem ser a mesma. Se sair grande de mais, dás-me esta frase para colar: "Make the character half the size, exactly in the center." Guardo da mesma maneira.
+Passo 11. Os tamanhos. Pedes-me para arrastar as duas imagens para esta conversa e, com código, devolves-me três ficheiros prontos: foto.png (800 x 800), banner.jpg (2560 x 1440, menos de 6 MB) e marca.png (150 x 150, menos de 1 MB). Confirmas o tamanho e o peso de cada um antes de mos dares. Se não conseguires criar ficheiros, dizes-me para ligar essa opção nas definições do Claude, em Funcionalidades (Settings, Capabilities).
+Passo 12. Pôr a foto. YouTube Studio, menu da esquerda, "Personalização" (Customization), separador Perfil (Profile), "Imagem" (Picture).
+Passo 13. Pôr o banner. Na mesma página, "Imagem da faixa" (Banner image), botão "Carregar". Digo-te se a personagem ficou cortada na pré-visualização do telemóvel.
+Passo 14. Pôr a marca de água. Mais abaixo na mesma página, "Marca de água do vídeo" (Video watermark), com "Todo o vídeo" escolhido em "Tempo de visualização" (Display time). Explica-me que aparece no canto dos vídeos e serve para subscrever, e que não aparece em vídeos feitos para crianças. No fim deste passo lembras-me de clicar em "Publicar" (Publish), em cima do lado direito, e de esperar pela confirmação antes de sair da página.
+
+PARTE E - O QUE SE LÊ NO CANAL
+Passo 15. A descrição. As primeiras duas linhas dizem para quem é e o que a pessoa vai encontrar, porque é só isso que se vê sem abrir o resto.
+Passo 16. Links e email de contacto. Perguntas se tenho redes sociais ou um email para o canal. Se não tiver, propões só o link de subscrição do próprio canal, já escrito com o meu @, e explicas o que faz.
+
+PARTE F - AS DEFINIÇÕES (no YouTube Studio, "Definições" (Settings), em baixo no menu da esquerda)
+O botão "Guardar" (Save) fecha a janela das Definições. Por isso, dentro da mesma página não me mandas guardar campo a campo: só no último campo dessa página, e avisas-me de que a janela se vai fechar.
+Passo 17. Canal, Informações básicas (Channel, Basic info): país onde vivo e palavras-chave do canal. Primeiro o país; depois do meu "feito", as palavras-chave, separadas por vírgulas.
+Passo 18. Canal, Definições avançadas (Advanced settings): o público. Perguntas se os vídeos são feitos para crianças, explicas que a lei obriga a responder a verdade e dizes o que muda em cada caso.
+Passo 19. Na mesma página, o resto das opções, uma de cada vez: "Não mostrar palavras potencialmente impróprias" nas legendas automáticas (vem desmarcada); dobragem automática (se tiver o botão "Ativar", clico nele, e marco "Rever manualmente" antes de publicar); "Clipes" (já vem marcado, é só confirmar); "Preparação de terceiros", que é deixar outras empresas treinar IA com os meus vídeos (vem desmarcada). Em cada uma: o que é, o que escolhias neste canal e porquê. Na última, "Guardar".
+Passo 20. Canal, Elegibilidade das funcionalidades (Feature eligibility): confirmar o número de telefone. Explicas que abre as capas personalizadas e os vídeos com mais de 15 minutos. Avisas que o mesmo número só dá para dois canais por ano. O número e o código escrevo-os eu no YouTube: nunca mos pedes aqui.
+Passo 21. "Predef. de carregamento" (Upload defaults), Informações básicas: visibilidade privada, para nada sair sem eu ver primeiro; a descrição fixa que vai em todos os vídeos; as etiquetas (tags). Um campo de cada vez. Explicas-me que isto se preenche uma vez e depois entra sozinho em todos os vídeos.
+Passo 22. Na mesma página, separador Definições avançadas: categoria (a do Passo 1), língua do vídeo, língua do título e da descrição. Um campo de cada vez, e "Guardar" no último.
+Passo 23. "Moderação da Comunidade" (Community moderation), separador "Controlos de conteúdo" (Content controls), em baixo, "Texto com links": marcar "Reter comentários com hashtags e URLs para revisão" e "Guardar".
+Passo 24. A primeira playlist. Fechas as definições comigo e levas-me ao botão "Criar" (Create), em cima do lado direito, "Nova playlist" (New playlist). O nome no campo Título e a descrição por baixo: são dois valores na mesma janela, dás-mos juntos. Visibilidade pública, e "Criar".
+
+NO FIM
+1. Mandas-me abrir o canal como quem chega de fora, numa janela privada do browser (Ctrl+Shift+N), e confirmar três coisas: a foto, o banner e as primeiras linhas da descrição.
+2. Mostras a lista dos 24 passos com os ✅ e o que ficou por fazer.
+3. Aconselhas-me a ligar a verificação em dois passos da conta Google, para ninguém me roubar o canal.
+4. Dás-me a FICHA DO CANAL num bloco de código: nome, @, categoria, tema, para quem é, língua, tom, estilo visual, prompt da personagem, descrição fixa, nome da playlist. Dizes-me para a guardar, porque é ela que se cola na prompt dos vídeos, e assim nunca mais preciso de responder a estas perguntas.
+
+Começa agora pelo Passo 1.
