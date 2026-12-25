@@ -1,0 +1,17 @@
+﻿PARA CONFERIR (os resultados certos)
+
+Pasta desarrumada: 19 ficheiros. Dois são duplicados: «scan0012 (1).pdf» e «Cópia de Livro1.xlsx». Nada se apaga.
+
+Talões: 5 talões. Supermercado 19,97 €, farmácia 15,50 €, combustível 52,33 €, restaurante 26,50 €, papelaria 28,85 €. Total: 143,15 €. Pelo telemóvel tem de dar o mesmo.
+
+Vendas 2026: 420 vendas, de janeiro a novembro. Total 44 158,90 €. Melhor mês: março (5 397,80 €). Pior mês: outubro (2 455,60 €). Categoria que mais vende: Eletrónica (17 121,20 €).
+
+Relatório de segurança informática: 14 problemas (3 graves, 5 médios, 6 leves). Urgentes, para os próximos 7 dias: testar as cópias de segurança (não são testadas há 14 meses) e mudar a palavra-passe de administrador do router (ainda é a de fábrica).
+
+Requisitos vs proposta: 4 coisas falham. Câmara de 720p (pede-se 1080p); o leitor de impressões digitais não é mencionado; garantia de 2 anos com recolha (pede-se 3 anos no local); entrega em 4 a 6 semanas (pede-se até 31/01/2027).
+
+Ficheiro perdido: o código de levantamento da encomenda é 4471 (está numa captura de ecrã).
+
+Faturas juntas.pdf: 4 páginas (água, eletricidade, internet e TV, telemóvel).
+
+Downloads de teste: 8 ficheiros, nenhum duplicado. Depois de arrumada, continuam a ser 8, dentro das subpastas.

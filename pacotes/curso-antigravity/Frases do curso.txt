@@ -1,0 +1,101 @@
+﻿FRASES DO CURSO RÁPIDO DO ANTIGRAVITY
+Copia e cola na caixa de texto do Antigravity, com o projeto «Curso Antigravity» escolhido.
+As respostas mudam um bocadinho de vez para vez; os números e as páginas não.
+
+NÍVEL 2 · O PRIMEIRO PEDIDO
+Pedido fraco (para veres a diferença):
+Faz-me um resumo das vendas.
+
+Pedido bom:
+Preciso de um resumo da «Vendas 2026.xlsx» em 5 linhas para mandar ao meu sócio por mensagem: total do ano, melhor e pior mês, a categoria que mais vende e uma sugestão para o próximo trimestre. Linguagem simples, sem tabelas. Antes de começares, faz-me as perguntas que precisares.
+
+NÍVEL 3 · TAREFAS CHATAS COM FICHEIROS
+Arrumar a pasta:
+Na pasta «Pasta desarrumada» tenho ficheiros todos misturados. Primeiro diz-me o que é cada ficheiro, numa tabela simples. Depois propõe-me como arrumar: subpastas por tipo, nomes claros com a data, e diz-me quais são duplicados. Não mexas em nada até eu dizer que sim.
+
+Sim, avança. Os duplicados vão para a pasta de rever, não apagues nada. Nos ficheiros sem data, deixa o nome sem data.
+
+Talões para Excel:
+Agora, com as fotos dos talões que estão na pasta, faz-me um Excel com uma linha por talão: data, tipo de loja, o que se comprou e o total. No fim, uma soma de tudo e um gráfico com o gasto por tipo de loja.
+
+Folha de vendas para resumo e página visual:
+Agora abre o «Vendas 2026.xlsx». Tem centenas de linhas soltas. Faz-me um resumo numa folha nova: vendas por mês, por região e por categoria, com gráficos. Depois faz uma página visual com esses números e gráficos, para eu abrir no browser, e abre-a para eu ver.
+
+Explicar um PDF difícil:
+Recebi o «Relatório de segurança informática.pdf». Não percebo nada disto. Explica-me em português simples, só o que importa: o que está mal, o que é urgente e o que tenho de fazer primeiro. Diz a página de cada ponto.
+
+Comparar dois documentos:
+Tenho uma lista de requisitos («Requisitos.docx») e recebi uma proposta («Proposta recebida.pdf»). Compara as duas e faz-me uma tabela: cada requisito, o que a proposta diz e se cumpre, não cumpre ou fica a meio. No fim diz-me o que falta pedir.
+
+Encontrar um ficheiro perdido:
+Tinha guardado algures um código para levantar uma encomenda e não sei onde está. Encontra-me o ficheiro e diz-me o código.
+
+NÍVEL 4 · LIGAR ÀS TUAS APPS GOOGLE (instala antes os plugins em Plugins > Marketplace)
+Agenda (plugin Google Calendar):
+Lê o «Relatório de segurança informática.pdf» e põe na minha agenda as tarefas urgentes, uma por dia a partir de amanhã, às 10h, com uma hora cada. No título de cada uma, o que há para fazer.
+
+Se os dias não te servirem, diz-lhe quais queres:
+Passa as duas para segunda e terça, à mesma hora.
+
+Sheets e Slides (plugins Google Sheets e Google Slides):
+Pega no «Vendas 2026.xlsx» e cria uma Google Sheet com o resumo por mês, por região e por categoria, com um gráfico. Depois faz uma apresentação no Google Slides com 5 slides a mostrar esses números, simples e bonita. No fim dá-me os links.
+
+Se algum slide sair torto, diz-lhe o que está mal, por exemplo:
+Nos slides 2, 3 e 4, as letras pequenas dos gráficos leem-se mal. Aumenta-as e confirma que nada fica por cima de nada.
+
+Email em rascunho (plugin Gmail):
+Compara outra vez a «Proposta recebida.pdf» com os «Requisitos.docx» e escreve um email ao fornecedor a pedir o que falta, educado e curto. Deixa-o só em rascunho no meu Gmail, sem destinatário. Não envies.
+
+Pesquisa na internet com o browser do agente:
+/browser Vai à internet e encontra 3 portáteis à venda no meu país que cumpram a lista dos «Requisitos.docx». Faz-me uma tabela com o que cada um cumpre e não cumpre, e o link. Sem preços, só as características.
+
+Se quiseres o resultado mais cedo:
+Já chega de procurar. Dá-me agora a tabela com os portáteis que já encontraste.
+
+NÍVEL 5 · SKILLS E AUTOMAÇÕES
+Criar uma skill a partir do que já fizeste:
+Quero repetir sempre a arrumação que fizemos à «Pasta desarrumada». Cria uma skill chamada «arrumar-pasta» que faça isto em qualquer pasta que eu indicar: tabela do que é cada ficheiro, subpastas por tipo, nomes claros com a data quando a há, duplicados para uma pasta de rever, nunca apagar nada, e pedir sempre o meu OK antes de mexer.
+
+Sim, copia-a também para as skills gerais, para eu a poder usar em qualquer projeto.
+
+Usar a skill:
+/arrumar-pasta Downloads de teste
+
+OK, avança.
+
+Instalar uma skill da internet (repositório oficial da Anthropic):
+Vai ao repositório oficial de skills da Anthropic no GitHub (github.com/anthropics/skills), descarrega a skill «pdf» e instala-a neste projeto. Depois usa-a para juntar as faturas da pasta «Pasta desarrumada» num único PDF chamado «Faturas juntas.pdf». Se der algum erro, resolve-o e diz-me o que foi.
+
+Se aparecer o aviso «flagged as potentially unsafe», escolhe a opção 4 e pergunta primeiro:
+Antes de descarregares, explica-me em português simples o que é isto, para que serve e de que site vem.
+
+Uma automação semanal (plugin Gmail):
+Cria uma automação: todas as segundas-feiras às 9h, usa a skill arrumar-pasta na pasta «Downloads de teste», arruma só o que for novo, e deixa-me no Gmail um rascunho, sem destinatário, com o resumo do que mudou. Nunca enviar nada, nunca apagar nada.
+
+O agente faz-te as perguntas primeiro:
+/grill-me Quero passar a controlar as contas da casa todos os meses: água, luz, telemóvel, supermercado. Ajuda-me a montar isto.
+
+PELO TELEMÓVEL
+Talões, na nuvem (toca no +, em Files, e escolhe as fotos):
+Faz-me uma tabela com a data, o tipo de loja, o que se comprou e o total de cada talão, e diz-me a soma de tudo.
+
+Agenda (o plugin Google Calendar que ligaste no computador também funciona aqui):
+Mostra-me o que tenho na agenda na próxima semana e marca «Comprar bilhetes de comboio» na quarta às seis da tarde, meia hora.
+
+Se quiseres ver antes de ele marcar, acrescenta:
+Mostra-me primeiro e espera pelo meu sim.
+
+A pasta do teu computador, a partir do telemóvel (liga antes, no computador, Settings > Environments > Enable Remote Control; no telemóvel toca no + ao lado do projeto):
+/arrumar-pasta Downloads de teste
+
+OK, avança.
+
+DICAS PARA QUALQUER NÍVEL
+Se der um erro, copia a mensagem (ou tira um print), cola na conversa e escreve:
+Deu este erro, resolve.
+
+Se o agente andar às voltas:
+Explica-me o teu plano antes de continuares.
+
+Se a conversa já vai muito comprida:
+/compact
