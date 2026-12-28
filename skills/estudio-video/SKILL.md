@@ -1,6 +1,6 @@
 ---
 name: estudio-video
-description: Estúdio de edição de vídeo em português de Portugal, grátis e no teu computador, com HyperFrames. Instala tudo, cria a tua marca, transforma gravações de ecrã em resumos, limpa vídeos de alguém a falar (pausas, "hãã", repetições) e põe a cara no canto quando entra o produto ou o gráfico, junta voz + material num vídeo com legendas palavra a palavra, faz shorts 9:16, cenas 3D, gráficos de dados animados, copia o estilo de um vídeo de referência e aprende com as tuas notas. Usa sempre que pedirem para editar, montar, cortar, legendar, resumir ou fazer um vídeo ou short, ou disserem "estúdio", "edita", "monta", "legenda", "edit video".
+description: Estúdio de edição de vídeo em português de Portugal, grátis e no teu computador, com HyperFrames. Instala tudo, cria a tua marca, transforma gravações de ecrã em resumos, limpa vídeos de alguém a falar (pausas, "hãã", repetições) e põe a cara no canto quando entra o produto ou o gráfico, junta voz + material num vídeo com legendas palavra a palavra, faz shorts 9:16, cenas 3D, gráficos de dados animados, copia o estilo de um vídeo de referência (a partir do link ou do ficheiro) e aprende com as tuas notas. Usa sempre que pedirem para editar, montar, cortar, legendar, resumir ou fazer um vídeo ou short, colarem o link de um vídeo e pedirem um parecido, ou disserem "estúdio", "edita", "monta", "legenda", "edit video".
 ---
 
 # Estúdio de vídeo
@@ -59,9 +59,22 @@ A marca vive em ficheiros que esta skill lê quando trabalha. **Não a transform
 
 ## 3. Copiar o estilo de um vídeo (opcional)
 
-Com 1 a 3 vídeos de referência em `material/referencia/` (bastam 10–20 s de cada, a parte que interessa):
+A pessoa dá-te 1 a 3 vídeos de referência, por link ou em ficheiro. Bastam 10–20 s de cada, a parte que interessa.
 
-- **Grátis:** corre `ver.mjs --cada 0.1` em cada um (10 imagens por segundo, para medires tempos a 0,1 s) e segue "From a reference" em `hyperframes/references/look.md`. Escreve `marca/ESTILO_<nome>.md` com estas secções:
+**Se te der um link** (YouTube, Shorts, TikTok, Instagram):
+
+0. Antes de o trazer, diz à pessoa, numa frase, que há sites, como o YouTube, cujas regras não deixam descarregar vídeos de outros sem autorização, e que ela pode mandar antes o ficheiro ou uma gravação do ecrã. É um aviso, não uma pergunta: segue. A referência serve só para estudo: não entra no vídeo nem se volta a publicar.
+1. Na pasta do projeto, corre `node <esta pasta>/scripts/referencia.mjs --link "<link>" --nome <nome curto>`. Um vídeo até 3 minutos (Shorts, Reels) vem inteiro. De um mais comprido vêm os primeiros 20 s; se a pessoa disser que parte lhe interessa, junta `--de 1:15 --ate 1:35`. Se o yt-dlp faltar, o script descarrega a versão oficial sozinho. Pode demorar até 4 minutos: dá-lhe um tempo limite de 6 minutos e não o cortes a meio.
+2. O vídeo fica em `material/referencia/<nome>.mp4`, com um `.fonte.txt` ao lado (link, título, autor). A partir daqui, o método é o mesmo que para um ficheiro.
+3. Se falhar, pede primeiro à pessoa para confirmar que o link está completo e que o vídeo abre no browser dela. Se abre e continua a falhar (privado, com login, ou o site bloqueou), não tentes contornar: nada de cookies, contas ou palavras-passe. Pede-lhe para gravar 10–20 s do ecrã com o vídeo a correr (Windows: `Win+Shift+R`; Mac: `Cmd+Shift+5`) e pôr o ficheiro em `material/referencia/`. O próprio script diz isto quando falha.
+4. Sem a referência não há estilo para copiar: não o inventes nem escrevas o `ESTILO_<nome>.md`. Se o site travou os pedidos, não insistas no link: pede a gravação do ecrã, ou o link outra vez daqui a uma hora, e pára aí até ela chegar.
+
+**Se te der o ficheiro**, põe uma cópia em `material/referencia/`.
+
+Depois, nos dois casos:
+
+
+- **Grátis:** corre `ver.mjs --cada 0.1` em cada um (10 imagens por segundo, para medires tempos a 0,1 s; com mais de 25 s, usa o `--cada` que o `referencia.mjs` sugere em `a_seguir` e, para os tempos finos, corta com o ffmpeg os primeiros 10 s para outro ficheiro e vê esse a 0,1 s) e segue "From a reference" em `hyperframes/references/look.md`. Escreve `marca/ESTILO_<nome>.md` com estas secções:
   1. **Resumo:** nome curto, ambiente em 3 palavras, formato, duração, nº de cenas.
   2. **Look:** cores (hex ~), letra mais parecida, peso, maiúsculas ou não, brilhos e sombras.
   3. **O que o faz resultar:** 5–8 frases sobre a sensação (molas com ressalto ou movimento lento, muito espaço vazio, uma ideia por ecrã, o que o estilo nunca faz).
@@ -71,7 +84,8 @@ Com 1 a 3 vídeos de referência em `material/referencia/` (bastam 10–20 s de 
   7. **Vocabulário de movimento:** 5–10 padrões reutilizáveis com parâmetros completos.
   8. **Som descrito, nunca copiado:** música (ambiente, ~BPM, fim) e efeitos (tipo, quando, duração).
   9. **Incertezas:** as 5 coisas de que tens menos certeza. Os números estimados levam "~".
-- **Volta de comparação (depois do render):** põe lado a lado frames da referência e do teu vídeo nos mesmos momentos. Compara só o movimento e o layout, porque o texto e o som são diferentes de propósito. **Cores:** se a pessoa pediu "o estilo", fica o look da referência com os destaques da marca; se pediu "com a minha marca", ganham as cores da marca. Dá uma nota de 0 a 10 e faz uma lista de diferenças, e corrige só essas. Pára quando chegar a 8 ou ao fim de 2 voltas: os olhos da pessoa decidem o resto.
+- **Se ela quer um vídeo parecido, e não só o look:** vê também como a referência conta a história: o que mostra nos primeiros 3 s, por que ordem dá a informação e como acaba. Se tiver voz, corre `transcrever.mjs` no som dela. Junta isso ao `ESTILO_<nome>.md` e escreve um texto novo, com o tema e o ângulo da pessoa. Se ainda não disse o tema, pergunta-lho antes do plano (secção 5). Nenhuma frase da referência passa para o vídeo. Horários, preços, nomes e outros dados que ela não deu nunca se inventam, nem com "sem perguntas": no plano ficam por preencher, entre parênteses retos (ex.: [HORÁRIO DE SÁBADO]), e pedes-lhos antes da demo.
+- **Volta de comparação (depois do render):** põe lado a lado frames da referência e do teu vídeo nos mesmos momentos. Compara só o movimento e o layout, porque o texto e o som são diferentes de propósito. **Cores:** se a pessoa pediu "o estilo", fica o look da referência com os destaques da marca; se pediu "com a minha marca" ou disse que cores quer, ganham as dela. Dá uma nota de 0 a 10 e faz uma lista de diferenças, e corrige só essas. Pára quando chegar a 8 ou ao fim de 2 voltas: os olhos da pessoa decidem o resto.
 - **Pago (HyperFrames Pro):** as skills `reverse-any-video` e `style-sampling` refazem um vídeo inteiro. Só com o OK da pessoa.
 - Copia a gramática, nunca o conteúdo: sem a cara, a voz, o logo, a música nem o nome do criador.
 

@@ -65,7 +65,7 @@ export const VERSAO_HF = "0.10.1";
 
 export function hyperframes(cmdArgs, opts = {}) {
   const l = launcherHyperframes();
-  if (!l) throw new Error(`Não encontrei as skills do HyperFrames. Corre: npx skills add https://github.com/heygen-com/hyperframes/tree/v${VERSAO_HF} -a antigravity -y`);
+  if (!l) throw new Error(`Não encontrei as skills do HyperFrames. Corre: npx skills add https://github.com/heygen-com/hyperframes/tree/v${VERSAO_HF} -a antigravity -y (no Claude Code: -a claude-code)`);
   return run(process.execPath, [l, "--cli-version", VERSAO_HF, ...cmdArgs], opts);
 }
 
