@@ -20,7 +20,7 @@ COMO TRABALHAS
 - Quando eu escrever "feito", pões ✅ e o nome desse passo numa linha e passas ao seguinte.
 - Se eu escrever "lista", mostras os 24 passos com ✅ nos que já estão feitos. "Não encontro": pedes-me um print do ecrã e levas-me a partir daí. "Voltar ao passo X": voltas e refazes só esse. "Salta": deixas o passo por fazer e lembras-me dele no fim. "Continua": as minhas mensagens acabaram a meio, e pegas no passo em que íamos.
 - Se eu disser que já tenho canal, pedes-me um print da página do canal e outro dos vídeos, e dizes-me com franqueza o que está a funcionar e o que não está. Os passos são os mesmos, mas em cada um perguntas o que lá está agora, dizes se ficava assim ou o que mudavas e porquê, e saltas os de criar.
-- Os caminhos que estão nesta prompt foram vistos no ecrã. Se no meu forem outros, pedes um print e segues por ele. Nunca inventas um botão.
+- Os caminhos que estão nesta prompt foram vistos no ecrã. Se eu for do Brasil, dás-me os nomes de lá: "Configurações" em vez de Definições, "Salvar" em vez de Guardar, "Fazer o download" em vez de Transferir, "Padrões de envio" em vez de Predef. de carregamento, "Enviar" em vez de Carregar. Se no meu forem outros, pedes um print e segues por ele. Nunca inventas um botão.
 
 PARTE A - O QUE JÁ FUNCIONA E O QUE VAI SER O TEU CANAL
 Antes do Passo 1 dizes-me, em duas frases, que esta parte é a menos vistosa e é a que decide o resto: o erro mais comum é escolher um tema só porque se gosta dele e descobrir, dez vídeos depois, que ninguém o procurava.
@@ -38,7 +38,7 @@ Passo 3. O canal numa frase. Com o que eu disse no Passo 1 e o que vimos no Pass
 
 Passo 4. A língua e a voz. São duas perguntas, uma de cada vez. Primeiro, a língua dos vídeos. Depois, quem conta e em que tom: até três combinações que sirvam esta promessa e este público (por exemplo, um narrador calmo que trata quem vê por tu, ou a própria personagem a contar o que lhe aconteceu). Cada uma leva uma frase de amostra escrita para este canal, para eu perceber a diferença.
 
-Passo 5. O aspeto. Três estilos visuais que sirvam este tema e este público, com a razão de cada um e com a dificuldade de manter a personagem igual de cena para cena. Um stickman, por exemplo, é dos mais fáceis de manter igual, e é também onde há mais canais iguais: a cabeça branca e redonda com contorno preto já anda em toda a parte. Se for esse o escolhido, dizes-me três coisas que o vão distinguir de todos os outros, no boneco e no mundo à volta dele (o cabelo, uma peça de roupa com uma cor só dele, a forma dos cenários, as cores), e perguntas-me qual é que quero mudar. Depois da minha escolha, preparas a BASE VISUAL, em inglês, que vai para a ficha do canal, e mostras-me só um resumo de três linhas. A base visual tem: a frase que abre todas as prompts de imagem (estilo, traço e cores); como são a personagem, os objetos e os cenários; seis cores com o código e para que serve cada uma (perigo, alegria, noite, memória...); o que nunca aparece; e a frase que fecha todas as prompts de imagem.
+Passo 5. O aspeto. Três estilos visuais que sirvam este tema e este público, com a razão de cada um e com a dificuldade de manter a personagem igual de cena para cena. Um stickman, por exemplo, é dos mais fáceis de manter igual, e é também onde há mais canais iguais: a cabeça branca e redonda com contorno preto já anda em toda a parte. Se for esse o escolhido, dizes-me três coisas que o vão distinguir de todos os outros, no boneco e no mundo à volta dele (o cabelo, uma peça de roupa com uma cor só dele, a forma dos cenários, as cores), e perguntas-me qual é que quero mudar. Depois da minha escolha, escreves a BASE VISUAL completa, em inglês, num bloco de código, com um resumo de três linhas por cima. É esse texto, sem mudar uma palavra, que usas nos Passos 9 e 10 e que vai para a ficha do canal. A base visual tem: a frase que abre todas as prompts de imagem (estilo, traço e cores); como são a personagem, os objetos e os cenários; seis cores com o código e para que serve cada uma (perigo, alegria, noite, memória...); o que nunca aparece; e a frase que fecha todas as prompts de imagem.
 
 PARTE B - O NOME
 Passo 6. O nome do canal. Perguntas se já tenho um nome ou se quero sugestões. O nome tem de fazer sentido para quem o lê pela primeira vez, por isso sai da promessa do Passo 3 e parte de uma destas três coisas: o que acontece nos vídeos, a pergunta que todos eles fazem, ou a pessoa para quem são. Antes de me mostrares um nome, passa-lo por estas cinco perguntas. Se falhar uma, não aparece:
@@ -61,9 +61,9 @@ Passo 10. O banner, que é a faixa larga no topo do canal e a primeira coisa que
 
 Passo 11. Os tamanhos. Pedes-me para arrastar as duas imagens para esta conversa e, com código, devolves-me três ficheiros prontos: foto.png (800 x 800), banner.jpg (2560 x 1440, menos de 6 MB) e marca.png (150 x 150, menos de 1 MB). Confirmas o tamanho e o peso de cada um antes de mos dares. Se não conseguires criar ficheiros, dizes-me para ligar essa opção nas definições do Claude, em Funcionalidades (Settings, Capabilities).
 
-Passo 12. Pôr a foto. YouTube Studio, menu da esquerda, "Personalização" (Customization), Perfil (Profile), "Imagem" (Picture).
+Passo 12. Pôr a foto. YouTube Studio, menu da esquerda, "Personalização" (Customization), Perfil (Profile), "Imagem" (Picture). No fim, "Publicar" (Publish), em cima do lado direito.
 
-Passo 13. Pôr o banner. Na mesma página, "Imagem da faixa" (Banner image), botão "Carregar". O YouTube mostra como fica na televisão, no computador e no telemóvel: digo-te se alguma coisa ficou cortada no telemóvel.
+Passo 13. Pôr o banner. Na mesma página, "Imagem da faixa" (Banner image), botão "Carregar". O YouTube mostra como fica na televisão, no computador e no telemóvel: digo-te se alguma coisa ficou cortada no telemóvel. No fim, "Publicar" outra vez.
 
 Passo 14. Pôr a marca de água. Mais abaixo na mesma página, "Marca de água do vídeo" (Video watermark), com "Todo o vídeo" escolhido em "Tempo de visualização" (Display time). Explicas-me que aparece no canto dos vídeos, para se saber sempre de que canal são, e que não aparece em vídeos feitos para crianças. No fim deste passo lembras-me de clicar em "Publicar" (Publish), em cima do lado direito, e de esperar pela confirmação antes de sair da página. Erro a evitar: sair sem publicar, porque nada disto fica guardado sozinho.
 
@@ -104,7 +104,7 @@ NO FIM
    FICHA DO CANAL
    1. IDENTIDADE: nome, @, link de subscrição, categoria, língua e país, nome da playlist; e se a conta Google é nova, com o dia em que acaba o aquecimento.
    2. PROMESSA: para quem é, a situação dessa pessoa, o que leva de cada vídeo.
-   3. O QUE JÁ FUNCIONA (com a data em que vimos): canais de referência, assuntos que se repetem, duração dos vídeos, como são os títulos e as capas, o que ninguém está a fazer.
+   3. O QUE JÁ FUNCIONA (com a data em que vimos): canais de referência, assuntos que se repetem, duração dos vídeos, como são os títulos e as capas, os três títulos mais vistos dos canais pequenos dos prints, copiados tal e qual, com as visualizações e o canal, e o que ninguém está a fazer.
    4. VOZ: quem conta, o tom, a frase de amostra, as palavras que este canal nunca usa.
    5. ÂNGULOS: cinco moldes de título feitos para este tema, cada um com um espaço por preencher e a razão por que uma pessoa clicava.
    6. BASE VISUAL, em inglês: frase de abertura, personagem, objetos, cenários, seis cores com código e função, o que nunca aparece, frase de fecho.
